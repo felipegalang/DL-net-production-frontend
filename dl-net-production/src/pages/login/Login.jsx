@@ -3,6 +3,7 @@ import { connect } from 'react-redux'
 import Topbar from '../../components/topbar/Topbar'
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useDispatch } from "react-redux";
+import { GoogleLogin } from '@react-oauth/google';
 
 import './login.css'
 
@@ -18,6 +19,7 @@ export const Login = (props) => {
 
     const [environment, setEnvironment] = useState('customers'); // 'customers' or 'users'
     const [loginObject, setLoginObject] = useState({ email: '', password: '' });
+    const [googleError, setGoogleError] = useState('');
 
 
     // USE EFFECT
@@ -71,6 +73,37 @@ export const Login = (props) => {
         // } catch (error) {
         //     console.error('Fetch error:', error);
         // }
+    };
+
+    const fetchGoogleLogin = async (credentialResponse) => {
+        setGoogleError('');
+        try {
+            const response = await fetch(`${BACKEND_URL}/${environment}/google-login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ credential: credentialResponse.credential })
+            });
+
+            if (!response.ok) {
+                const body = await response.json().catch(() => ({}));
+                throw new Error(body.message || `HTTP error! Status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            data.environment = environment;
+
+            login(data);
+            localStorage.setItem("login", JSON.stringify(data));
+            navigate("/dashboard", { replace: true });
+
+        } catch (error) {
+            console.error('Google login error:', error);
+            setGoogleError(error.message === 'User not registered'
+                ? 'Este correo no está registrado como gestor'
+                : 'No fue posible iniciar sesión con Google');
+        }
     };
 
 
@@ -145,6 +178,16 @@ export const Login = (props) => {
                                     Login
                                 </button>
                             </form>
+
+                            <div className="google_login">
+                                <GoogleLogin
+                                    onSuccess={fetchGoogleLogin}
+                                    onError={() => setGoogleError('No fue posible iniciar sesión con Google')}
+                                    text="signin_with"
+                                    locale="es"
+                                />
+                                {googleError && <p className="error_message" style={{ color: 'red' }}>{googleError}</p>}
+                            </div>
 
                         </div>
                     </div>

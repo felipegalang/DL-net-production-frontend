@@ -149,3 +149,10 @@
     transform: scale(1.05);
     transition: ease-in-out 0.13s;
 }
+
+.login_wrapper .right_panel .google_login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 15px;
+}

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import Chart from '../../components/chart/Chart';
+import ProjectCard from '../../components/projectCard/ProjectCard';
 
 export const DashboardCustomers = (props) => {
     const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
@@ -327,6 +328,8 @@ export const DashboardCustomers = (props) => {
                 </div>}
 
                 <div className="products_container">
+                    <ProjectCard name="Proyecto pepito perez" />
+
                     {products && (
                         products.map((product, i) => (
                             console.log({ product }),
@@ -339,9 +342,8 @@ export const DashboardCustomers = (props) => {
                     )}
                 </div>
 
-                {usdHistory && <Chart data={usdHistory} attribute={"price"} />}
-                {/* {usdHistory && <Chart data={usdHistory} attribute={"difference"} />} */}
-                {usdHistory && <Chart data={usdHistory} attribute={"percentageChange"} />}
+                {/* {usdHistory && <Chart data={usdHistory} attribute={"price"} />}
+                {usdHistory && <Chart data={usdHistory} attribute={"percentageChange"} />} */}
             </div>
         </>
 

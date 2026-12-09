@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
+import ProjectCard from '../../components/projectCard/ProjectCard';
 
 export const DashboardUsers = (props) => {
 
@@ -90,6 +91,8 @@ export const DashboardUsers = (props) => {
             <div className="content">
                 DASHBOARD CONTENT
                 <div className="products_container">
+                    <ProjectCard />
+
                     {products && (
                         products.map((product, i) => (
                             console.log({ product }),
@@ -98,6 +101,7 @@ export const DashboardUsers = (props) => {
                                 <h5>{product_types[product.type]}</h5>
                                 <p>Tasa de interés: {(product.interest_rate * 100).toFixed(1)}%</p>
                             </div>
+
                         ))
                     )}
                 </div>
