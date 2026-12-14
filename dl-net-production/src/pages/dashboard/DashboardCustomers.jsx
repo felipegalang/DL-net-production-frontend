@@ -1,21 +1,34 @@
 import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
+import { useNavigate } from 'react-router-dom';
 import Chart from '../../components/chart/Chart';
 import ProjectCard from '../../components/projectCard/ProjectCard';
+import NewProjectCard from '../../components/newProjectCard/NewProjectCard';
+import RebarSheetsView from '../../components/rebarSheets/RebarSheetsView';
+import { apiFetch, CONNECTION_ERROR } from '../../api';
+import { PENDING_INVITATION_KEY } from '../invitation/pendingInvitation';
 
-export const DashboardCustomers = (props) => {
+
+// LIBRARIES
+const product_types = {
+    credit_card: "Tarjeta de crédito",
+    mortgage: "Crédito ipotecario"
+}
+
+
+function DashboardCustomers(props) {
+
+    //Hooks
+    const navigate = useNavigate()
+
     const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-
-    // LIBRARIES
-    const product_types = {
-        credit_card: "Tarjeta de crédito",
-        mortgage: "Crédito ipotecario"
-    }
 
 
     // STATES
     const [loginData, setLoginData] = useState();
     const [products, setProducts] = useState();
+    const [projects, setProjects] = useState([]);
+    const [selectedProject, setSelectedProject] = useState(null);
     const [usdHistory, setUsdHistory] = useState([]);
 
     const [lastDifference, setLastDifference] = useState();
@@ -23,97 +36,87 @@ export const DashboardCustomers = (props) => {
     const [day, setDay] = useState();
     const [nextDay, setNextDay] = useState();
 
-
-    // EFFECTS
-    useEffect(() => {
-        const data = JSON.parse(localStorage.getItem("login"));
-        console.log("data", data);
-        if (data) {
-            setLoginData(data);
-        }
-    }, []);
-
-    useEffect(() => {
-        console.log("props", props)
-    }, [props]);
+    //To show Components
+    const [error, setError] = useState({
+        isError: false
+    })
 
 
+    // GET /projects returns only the projects the logged-in customer is a member of
+    const fetchToGetProjects = async () => {
 
-    useEffect(() => {
-        console.log('products', products)
-    }, [products]);
-
-
-    useEffect(() => {
-        console.log("loginData", loginData)
-    }, [loginData]);
-
-
-    useEffect(() => {
-        console.log("previousEvents", previousEvents)
-    }, [previousEvents]);
-
-
-
-
-    // FUNCTIONS
-    const fetchGetAccounts = async () => {
-        console.log('fetchLogin')
         try {
-            const response = await fetch(`${BACKEND_URL}/customers/accounts/${loginData.id}`, {
-                method: 'GET',
-                // headers: {
-                //     'Content-Type': 'application/json'
-                // },
-                // body: JSON.stringify(loginObject)
-            });
+            const request = await apiFetch('/projects', {
+                method: 'GET'
+            })
 
-            console.log("response", response);
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al cargar los proyectos. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: 'No fue posible cargar los proyectos', serverResponse: response })
+                } else {
+                    setProjects(response)
+                }
             }
-
-            const data = await response.json();
-            console.log('data:', data);
-
-            setProducts(data);
-
         } catch (error) {
-            console.error('Fetch error:', error);
+            console.error('fetchToGetProjects error:', error)
+            setError({ isError: true, message: CONNECTION_ERROR })
         }
-
     }
 
 
-    const fetchUsdHistory = async () => {
-        console.log("Fetching USD/COP history...");
+    const fetchToGetAccounts = async () => {
 
         try {
-            const endDate = new Date();
-            const startDate = new Date();
-            startDate.setFullYear(endDate.getFullYear() - 1);
+            const request = await fetch(`${BACKEND_URL}/customers/accounts/${loginData.id}`, {
+                method: 'GET'
+            })
 
-            const formatDate = (date) => date.toISOString().split("T")[0];
-
-            const response = await fetch(`${BACKEND_URL}/users/usd-history?from=USD&to=EUR`);
-
-            if (!response.ok) {
-                throw new Error(`HTTP error! Status: ${response.status}`);
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al cargar las cuentas. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: 'No fue posible cargar las cuentas', serverResponse: response })
+                } else {
+                    setProducts(response)
+                }
             }
-
-            const prices = await response.json();
-
-            setUsdHistory(prices);
-
-            console.log('prices', prices)
-
         } catch (error) {
-            console.error("Fetch error:", error);
+            console.error('fetchToGetAccounts error:', error)
+            setError({ isError: true, message: CONNECTION_ERROR })
         }
-    };
+    }
 
 
+    const fetchToGetUsdHistory = async () => {
+
+        try {
+            const request = await fetch(`${BACKEND_URL}/users/usd-history?from=USD&to=EUR`, {
+                method: 'GET'
+            })
+
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al cargar el historial del dólar. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: 'No fue posible cargar el historial del dólar', serverResponse: response })
+                } else {
+                    setUsdHistory(response)
+                    console.log('prices', response)
+                }
+            }
+        } catch (error) {
+            console.error('fetchToGetUsdHistory error:', error)
+            setError({ isError: true, message: CONNECTION_ERROR })
+        }
+    }
+
+
+    // FUNCTIONS
     // Calculating the odds for a new value
     // Getting the how many times did that difference presented previously
     const getDifferences = (data) => {
@@ -248,13 +251,54 @@ export const DashboardCustomers = (props) => {
 
 
 
+
+    // EFFECTS
+    // Came from an invitation email and had to register or log in first:
+    // go back to the invitation to accept it
+    useEffect(() => {
+        const pendingInvitation = localStorage.getItem(PENDING_INVITATION_KEY);
+        if (pendingInvitation) {
+            localStorage.removeItem(PENDING_INVITATION_KEY); // only once
+            navigate(`/invitacion/${pendingInvitation}`);
+        }
+    }, []);
+
+    useEffect(() => {
+        fetchToGetProjects()
+    }, []);
+
+    useEffect(() => {
+        const data = JSON.parse(localStorage.getItem("login"));
+        console.log("data", data);
+        if (data) {
+            setLoginData(data);
+        }
+    }, []);
+
+    useEffect(() => {
+        console.log("props", props)
+    }, [props]);
+
+    useEffect(() => {
+        console.log('products', products)
+    }, [products]);
+
+    useEffect(() => {
+        console.log("loginData", loginData)
+    }, [loginData]);
+
+    useEffect(() => {
+        console.log("previousEvents", previousEvents)
+    }, [previousEvents]);
+
+
     return (
         loginData && <>
             <div className="navbar">
                 CLIENTE: {loginData.email}
                 <div className="buttons_container">
                     <div className="button"
-                        onClick={() => fetchGetAccounts()}
+                        onClick={() => fetchToGetAccounts()}
                     >
                         ver cuentas
                     </div>
@@ -265,7 +309,7 @@ export const DashboardCustomers = (props) => {
                     </div>
 
                     <div className="button"
-                        onClick={() => fetchUsdHistory()}
+                        onClick={() => fetchToGetUsdHistory()}
                     >
                         Ver Dolar
                     </div>
@@ -280,6 +324,8 @@ export const DashboardCustomers = (props) => {
 
             <div className="content">
                 DASHBOARD CONTENT
+
+                {error.isError && <p className="message error">{error.message}</p>}
 
                 {/* {usdHistory.length > 0 && (<>
                     <div className="usd_history">
@@ -327,8 +373,34 @@ export const DashboardCustomers = (props) => {
 
                 </div>}
 
+                {selectedProject ? (
+                    <RebarSheetsView
+                        project={selectedProject}
+                        onBack={() => setSelectedProject(null)}
+                        onProjectChange={(project) => {
+                            setSelectedProject(project);
+                            setProjects((prev) => prev.map((p) => (p.id === project.id ? { ...p, ...project } : p)));
+                        }}
+                        onLeft={() => {
+                            setProjects((prev) => prev.filter((p) => p.id !== selectedProject.id));
+                            setSelectedProject(null);
+                        }}
+                    />
+                ) : (
                 <div className="products_container">
-                    <ProjectCard name="Proyecto pepito perez" />
+                    <NewProjectCard
+                        onCreated={(project) => setProjects((prev) => [project, ...prev])}
+                    />
+
+
+                    {projects.map((project) => (
+                        <ProjectCard
+                            key={project.id}
+                            name={project.name}
+                            createdAt={project.created_at}
+                            onClick={() => setSelectedProject(project)}
+                        />
+                    ))}
 
                     {products && (
                         products.map((product, i) => (
@@ -341,6 +413,7 @@ export const DashboardCustomers = (props) => {
                         ))
                     )}
                 </div>
+                )}
 
                 {/* {usdHistory && <Chart data={usdHistory} attribute={"price"} />}
                 {usdHistory && <Chart data={usdHistory} attribute={"percentageChange"} />} */}

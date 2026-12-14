@@ -1,112 +1,152 @@
-import React, { use, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
-import Topbar from '../../components/topbar/Topbar'
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useDispatch } from "react-redux";
 import { GoogleLogin } from '@react-oauth/google';
+import Topbar from '../../components/topbar/Topbar'
+import { CONNECTION_ERROR } from '../../api';
 
 import './login.css'
 
-export const Login = (props) => {
 
-    // Redux
-    const { login } = props
-
-    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-
-    const navigate = useNavigate();
-
-
-    const [environment, setEnvironment] = useState('customers'); // 'customers' or 'users'
-    const [loginObject, setLoginObject] = useState({ email: '', password: '' });
-    const [googleError, setGoogleError] = useState('');
+// Spanish text for the errors of the login routes
+const LOGIN_ERRORS = {
+    'Invalid credentials': 'Email o contraseña incorrectos.',
+    'User not registered': 'Este correo no está registrado como gestor.',
+    'Invalid Google token': 'Google no pudo validar tu cuenta. Intenta de nuevo.'
+}
 
 
-    // USE EFFECT
-    useEffect(() => {
-        const data = JSON.parse(localStorage.getItem("login"));
+function Login(props) {
 
-        console.log("data", data)
-        if (data) {
-            login(data);
-            navigate("/dashboard", { replace: true });
-        }
-    }, []);
+    //Hooks
+    const navigate = useNavigate()
 
-    useEffect(() => {
-        console.log("cambio de la variable environment", environment)
-    }, [environment]);
+    //From redux
+    // props.login(data)  saves the session in redux
+
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
+
+    const [environment, setEnvironment] = useState('customers') // 'customers' or 'users'
+    const [loginObject, setLoginObject] = useState({ email: '', password: '' })
+
+    //To show Components
+    const [isLoading, setIsLoading] = useState(false)
+
+    const [error, setError] = useState({
+        isError: false
+    })
 
 
-    // FUNCTIONS
+    // Without a login the routes answer 401 for wrong credentials: plain fetch,
+    // not apiFetch (which would close the session and reload the page)
+    const fetchToLogin = async () => {
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        fetchLogin();
-    };
+        setIsLoading(true)
+        setError({ isError: false })
 
-    const fetchLogin = async () => {
-        console.log('fetchLogin')
-        // try {
-        const response = await fetch(`${BACKEND_URL}/${environment}/login`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(loginObject)
-        });
-
-        console.log("response", response);
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! Status: ${response.status}`);
+        const formData = {
+            "email": loginObject.email.trim(),
+            "password": loginObject.password
         }
 
-        const data = await response.json();
-        data.environment = environment;
-        console.log('Response:', data);
-
-        login(data);
-        localStorage.setItem("login", JSON.stringify(data));
-        navigate("/dashboard", { replace: true });
-
-        // } catch (error) {
-        //     console.error('Fetch error:', error);
-        // }
-    };
-
-    const fetchGoogleLogin = async (credentialResponse) => {
-        setGoogleError('');
         try {
-            const response = await fetch(`${BACKEND_URL}/${environment}/google-login`, {
+            const request = await fetch(`${BACKEND_URL}/${environment}/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ credential: credentialResponse.credential })
-            });
+                body: JSON.stringify(formData)
+            })
 
-            if (!response.ok) {
-                const body = await response.json().catch(() => ({}));
-                throw new Error(body.message || `HTTP error! Status: ${response.status}`);
+            setIsLoading(false)
+
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al iniciar sesión. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: LOGIN_ERRORS[response.message] ?? 'No fue posible iniciar sesión.', serverResponse: response })
+                } else {
+                    saveSession(response)
+                }
             }
-
-            const data = await response.json();
-            data.environment = environment;
-
-            login(data);
-            localStorage.setItem("login", JSON.stringify(data));
-            navigate("/dashboard", { replace: true });
-
         } catch (error) {
-            console.error('Google login error:', error);
-            setGoogleError(error.message === 'User not registered'
-                ? 'Este correo no está registrado como gestor'
-                : 'No fue posible iniciar sesión con Google');
+            console.error('fetchToLogin error:', error)
+            setIsLoading(false)
+            setError({ isError: true, message: CONNECTION_ERROR })
         }
-    };
+    }
 
 
+    const fetchToGoogleLogin = async (credentialResponse) => {
+
+        setIsLoading(true)
+        setError({ isError: false })
+
+        const formData = {
+            "credential": credentialResponse.credential
+        }
+
+        try {
+            const request = await fetch(`${BACKEND_URL}/${environment}/google-login`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+
+            setIsLoading(false)
+
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al iniciar sesión con Google. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: LOGIN_ERRORS[response.message] ?? 'No fue posible iniciar sesión con Google.', serverResponse: response })
+                } else {
+                    saveSession(response)
+                }
+            }
+        } catch (error) {
+            console.error('fetchToGoogleLogin error:', error)
+            setIsLoading(false)
+            setError({ isError: true, message: CONNECTION_ERROR })
+        }
+    }
+
+
+    //Functions
+    const saveSession = (data) => {
+        data.environment = environment
+        props.login(data)
+        localStorage.setItem("login", JSON.stringify(data))
+        navigate("/dashboard", { replace: true })
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (!loginObject.email.trim() || !loginObject.password) {
+            setError({ isError: true, message: 'Escribe tu email y tu contraseña.' })
+            return
+        }
+        fetchToLogin()
+    }
+
+    const changeEnvironment = (newEnvironment) => {
+        setEnvironment(newEnvironment)
+        setError({ isError: false })
+    }
+
+
+    // Already logged in: go to the dashboard
+    useEffect(() => {
+        const data = JSON.parse(localStorage.getItem("login"))
+        if (data) {
+            props.login(data)
+            navigate("/dashboard", { replace: true })
+        }
+    }, [])
 
 
     return (
@@ -139,10 +179,10 @@ export const Login = (props) => {
                         <div className="right_container">
                             <div className="tabs">
                                 <button className="right_tab" style={{ background: environment == 'customers' && '#e5e5e5' }}
-                                    onClick={() => setEnvironment('customers')}
+                                    onClick={() => changeEnvironment('customers')}
                                 >Clientes</button>
                                 <button className="left_tab" style={{ background: environment == 'users' && '#e5e5e5' }}
-                                    onClick={() => setEnvironment('users')}
+                                    onClick={() => changeEnvironment('users')}
                                 >Gestores</button>
                             </div>
 
@@ -159,6 +199,7 @@ export const Login = (props) => {
                                     onChange={(e) =>
                                         setLoginObject({ ...loginObject, email: e.target.value })
                                     }
+                                    disabled={isLoading}
                                 />
 
                                 <input
@@ -168,25 +209,27 @@ export const Login = (props) => {
                                     onChange={(e) =>
                                         setLoginObject({ ...loginObject, password: e.target.value })
                                     }
+                                    disabled={isLoading}
                                 />
 
                                 <div className="options">
                                     <NavLink to="/register">Olvidé mi contraseña</NavLink>
                                 </div>
 
-                                <button type="submit" className="login_btn">
-                                    Login
+                                {error.isError && <p className="error_message" role="alert" style={{ color: 'red' }}>{error.message}</p>}
+
+                                <button type="submit" className="login_btn" disabled={isLoading}>
+                                    {isLoading ? 'Ingresando...' : 'Login'}
                                 </button>
                             </form>
 
                             <div className="google_login">
                                 <GoogleLogin
-                                    onSuccess={fetchGoogleLogin}
-                                    onError={() => setGoogleError('No fue posible iniciar sesión con Google')}
+                                    onSuccess={fetchToGoogleLogin}
+                                    onError={() => setError({ isError: true, message: 'No fue posible iniciar sesión con Google. Intenta de nuevo.' })}
                                     text="signin_with"
                                     locale="es"
                                 />
-                                {googleError && <p className="error_message" style={{ color: 'red' }}>{googleError}</p>}
                             </div>
 
                         </div>

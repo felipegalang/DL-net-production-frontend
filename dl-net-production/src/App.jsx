@@ -5,6 +5,7 @@ import Topbar from './components/topbar/Topbar';
 import Login from './pages/login/login';
 import Dashboard from './pages/dashboard/Dashboard';
 import Register from './pages/register/Register';
+import Invitation from './pages/invitation/Invitation';
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/about" element={<About />} />
         <Route path="/dashboard" element={<Dashboard />} />
+        <Route path="/invitacion/:token" element={<Invitation />} />
       </Routes>
     </Router>
   );

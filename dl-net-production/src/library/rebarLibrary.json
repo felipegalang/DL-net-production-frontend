@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "source": "Manual de Usuario DL-NET - Figuras y lineas de definicion",
+
+  "bars": [
+    { "code": "#2", "inch": "1/4\"", "db": 0.0064, "kgm": 0.250 },
+    { "code": "#3", "inch": "3/8\"", "db": 0.0095, "kgm": 0.560 },
+    { "code": "#4", "inch": "1/2\"", "db": 0.0127, "kgm": 0.994 },
+    { "code": "#5", "inch": "5/8\"", "db": 0.0159, "kgm": 1.552 },
+    { "code": "#6", "inch": "3/4\"", "db": 0.0191, "kgm": 2.235 },
+    { "code": "#7", "inch": "7/8\"", "db": 0.0222, "kgm": 3.042 },
+    { "code": "#8", "inch": "1\"", "db": 0.0254, "kgm": 3.973 },
+    { "code": "#9", "inch": "1-1/8\"", "db": 0.0287, "kgm": 5.060 },
+    { "code": "#10", "inch": "1-1/4\"", "db": 0.0323, "kgm": 6.404 },
+    { "code": "#11", "inch": "1-3/8\"", "db": 0.0358, "kgm": 7.907 },
+    { "code": "#14", "inch": "1-3/4\"", "db": 0.0430, "kgm": 11.38 },
+    { "code": "#18", "inch": "2-1/4\"", "db": 0.0573, "kgm": 20.24 }
+  ],
+
+  "defaultBar": "#3",
+
+  "hooks": {
+    "G": { "name": "Gancho de estribo", "dbFactor": 6, "min": 0.075 },
+    "L": { "name": "Gancho de 90°", "dbFactor": 12, "min": 0 },
+    "U": { "name": "Gancho de 180°", "dbFactor": 4, "min": 0.065 }
+  },
+
+  "figures": [
+    {
+      "code": "E",
+      "name": "Estribo rectangular",
+      "syntax": "n E #x B*H Gg Fa1/a2 Tt",
+      "params": [
+        { "key": "B", "label": "Ancho (B)", "help": "Medida horizontal de la figura, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Medida vertical de la figura, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" },
+        { "key": "F", "label": "Ángulos a1/a2", "help": "Ángulos de los dos ganchos en grados, separados por /. Ej. 45/45 o 90/-90. Solo describe la forma: no cambia la longitud.", "type": "text", "placeholder": "45/45", "pattern": "^-?\\d+(\\.\\d+)?/-?\\d+(\\.\\d+)?$", "patternMessage": "Formato a1/a2, ej. 45/45" },
+        { "key": "T", "label": "Traslapo (T)", "help": "Traslapo: tramo en el que los dos extremos de la barra se superponen para cerrar el estribo, en metros. Se suma a la longitud. Déjalo en 0 si el estribo cierra solo con los ganchos.", "type": "number", "unit": "m", "default": 0, "allowZero": true }
+      ],
+      "description": ["{B}*{H}", "G{G}", "F{F}", "T{T}"],
+      "length": "2*(B+H) + 2*G + T",
+      "dimensions": [
+        { "label": "Ancho", "value": "B" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G" },
+        { "label": "Traslapo", "value": "T", "showIf": "T" }
+      ],
+      "icon": {
+        "paths": ["M30 22 V82 H74 V18 H34", "M34 18 L50 34", "M30 22 L46 38"],
+        "labels": [{ "t": "B", "x": 52, "y": 94 }, { "t": "H", "x": 88, "y": 50 }, { "t": "G", "x": 56, "y": 26 }]
+      }
+    },
+    {
+      "code": "G",
+      "name": "Gancho (estribo abierto)",
+      "syntax": "n G #x H Gg Fa1/a2",
+      "params": [
+        { "key": "H", "label": "Altura (H)", "help": "Largo del tramo recto entre los dos ganchos, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" },
+        { "key": "F", "label": "Ángulos a1/a2", "help": "Ángulos de los dos ganchos en grados, separados por /. Ej. 45/45 o 90/-90. Solo describe la forma: no cambia la longitud.", "type": "text", "placeholder": "45/0", "pattern": "^-?\\d+(\\.\\d+)?/-?\\d+(\\.\\d+)?$", "patternMessage": "Formato a1/a2, ej. 90/-90" }
+      ],
+      "description": ["{H}", "G{G}", "F{F}"],
+      "length": "H + 2*G",
+      "dimensions": [
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M64 24 L48 14 V86 L64 76"],
+        "labels": [{ "t": "H", "x": 34, "y": 50 }, { "t": "G", "x": 70, "y": 14 }, { "t": "G", "x": 70, "y": 86 }]
+      }
+    },
+    {
+      "code": "EU",
+      "name": "Estribo en U",
+      "syntax": "n EU #x B*H Ug, Lg ó Gg",
+      "params": [
+        { "key": "B", "label": "Ancho (B)", "help": "Ancho del fondo de la U, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Altura de cada lado de la U, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "hookType", "label": "Tipo de gancho", "help": "Tipo de doblez en las puntas: G gancho de estribo, L doblez a 90°, U doblez a 180°.", "type": "select", "options": [
+          { "value": "G", "label": "G (gancho)" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" }
+        ] },
+        { "key": "hook", "label": "Gancho", "help": "Largo de cada gancho, en metros. Se suma dos veces. Vacío: se usa el de la librería para el tipo elegido y el diámetro.", "type": "number", "unit": "m", "default": "hook:$hookType", "placeholder": "Librería" },
+        { "key": "outward", "label": "Ganchos hacia afuera", "help": "Marca si los ganchos apuntan hacia afuera de la figura en lugar de hacia adentro. Cambia la forma, no la longitud.", "type": "checkbox" }
+      ],
+      "description": ["{B}*{H}", "{outward?-}{hookType}{hook!}"],
+      "length": "B + 2*H + 2*hook",
+      "dimensions": [
+        { "label": "Ancho", "value": "B" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho {hookType}", "value": "hook" }
+      ],
+      "icon": {
+        "paths": ["M40 14 L30 24 V82 H70 V24 L60 14"],
+        "labels": [{ "t": "B", "x": 50, "y": 94 }, { "t": "H", "x": 84, "y": 54 }, { "t": "G", "x": 22, "y": 12 }]
+      }
+    },
+    {
+      "code": "EB",
+      "name": "Estribo \"burrito\"",
+      "syntax": "n EB #x B*H Gg",
+      "params": [
+        { "key": "B", "label": "Ancho (B)", "help": "Ancho del fondo del estribo, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Altura de cada lado, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" },
+        { "key": "outward", "label": "Ganchos hacia afuera", "help": "Marca si los ganchos apuntan hacia afuera de la figura en lugar de hacia adentro. Cambia la forma, no la longitud.", "type": "checkbox" }
+      ],
+      "description": ["{B}*{H}", "{outward?-}G{G!}"],
+      "length": "B + 2*H + 2*G",
+      "dimensions": [
+        { "label": "Ancho", "value": "B" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M12 86 L28 74 V24 H72 V74 L88 86"],
+        "labels": [{ "t": "B", "x": 50, "y": 14 }, { "t": "H", "x": 84, "y": 48 }, { "t": "G", "x": 12, "y": 96 }]
+      }
+    },
+    {
+      "code": "R",
+      "name": "Espiral circular (resorte)",
+      "syntax": "n R #x n/d Gg",
+      "params": [
+        { "key": "turns", "label": "Vueltas (n)", "help": "Número de vueltas del espiral. Puede tener decimales.", "type": "number", "unit": "un", "required": true },
+        { "key": "D", "label": "Diámetro (Ø)", "help": "Diámetro del espiral, en metros. Cada vuelta mide π × diámetro.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho en los extremos, en metros. Se suma dos veces. Vacío o 0: sin gancho.", "type": "number", "unit": "m", "default": 0, "allowZero": true, "placeholder": "Sin gancho" }
+      ],
+      "description": ["{turns}/{D}", "G{G}"],
+      "length": "turns*PI*D + 2*G",
+      "dimensions": [
+        { "label": "Vueltas", "value": "turns", "unit": "un" },
+        { "label": "Diámetro", "value": "D" },
+        { "label": "Gancho", "value": "G", "showIf": "G" }
+      ],
+      "icon": {
+        "paths": [
+          "M16 36 a34 10 0 1 0 68 0 a34 10 0 1 0 -68 0",
+          "M16 50 a34 10 0 1 0 68 0 a34 10 0 1 0 -68 0",
+          "M16 64 a34 10 0 1 0 68 0 a34 10 0 1 0 -68 0"
+        ],
+        "labels": [{ "t": "Ø", "x": 50, "y": 18 }, { "t": "n", "x": 92, "y": 50 }]
+      }
+    },
+    {
+      "code": "RR",
+      "name": "Espiral rectangular",
+      "syntax": "n RR #x n/B*H Gg",
+      "params": [
+        { "key": "turns", "label": "Vueltas (n)", "help": "Número de vueltas completas del espiral.", "type": "integer", "unit": "un", "required": true },
+        { "key": "B", "label": "Ancho (B)", "help": "Ancho de cada vuelta, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Altura de cada vuelta, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho en los extremos, en metros. Se suma dos veces. Vacío o 0: sin gancho.", "type": "number", "unit": "m", "default": 0, "allowZero": true, "placeholder": "Sin gancho" }
+      ],
+      "description": ["{turns}/{B}*{H}", "G{G}"],
+      "length": "turns*2*(B+H) + 2*G",
+      "dimensions": [
+        { "label": "Vueltas", "value": "turns", "unit": "un" },
+        { "label": "Ancho", "value": "B" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G", "showIf": "G" }
+      ],
+      "icon": {
+        "paths": ["M24 24 H76 V80 H24 V30 H70 V74 H30 V36 H62"],
+        "labels": [{ "t": "B", "x": 50, "y": 93 }, { "t": "H", "x": 90, "y": 52 }]
+      }
+    },
+    {
+      "code": "C",
+      "name": "Estribo circular",
+      "syntax": "n C #x d/t Gg (Lg ó Ug)",
+      "params": [
+        { "key": "D", "label": "Diámetro (Ø)", "help": "Diámetro del aro, en metros. El perímetro es π × diámetro.", "type": "number", "unit": "m", "required": true },
+        { "key": "t", "label": "Traslapo (T)", "help": "Traslapo: tramo en el que los dos extremos de la barra se superponen para cerrar el aro, en metros. Se suma al perímetro. Es obligatorio; puede ser 0.", "type": "number", "unit": "m", "required": true, "allowZero": true },
+        { "key": "hookType", "label": "Tipo de gancho", "help": "Doblez opcional en las puntas: G gancho de estribo, L doblez a 90°, U doblez a 180°.", "type": "select", "options": [
+          { "value": "", "label": "Sin gancho" }, { "value": "G", "label": "G (gancho)" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" }
+        ] },
+        { "key": "hook", "label": "Gancho", "help": "Largo de cada gancho, en metros. Se suma dos veces. Vacío: se usa el de la librería para el tipo elegido y el diámetro.", "type": "number", "unit": "m", "default": "hook:$hookType", "placeholder": "Librería" }
+      ],
+      "description": ["{D}/{t}", "{hookType}{hook!}"],
+      "length": "PI*D + t + 2*hook",
+      "dimensions": [
+        { "label": "Diámetro", "value": "D" },
+        { "label": "Traslapo", "value": "t" },
+        { "label": "Gancho {hookType}", "value": "hook", "showIf": "hookType" }
+      ],
+      "icon": {
+        "paths": ["M18 54 a32 32 0 1 0 64 0 a32 32 0 1 0 -64 0", "M42 23 L58 38"],
+        "labels": [{ "t": "Ø", "x": 50, "y": 97 }, { "t": "T", "x": 34, "y": 14 }]
+      }
+    },
+    {
+      "code": "ET",
+      "name": "Estribo trapezoidal",
+      "syntax": "n ET #x b1/b2 h Gg F0 ó F1",
+      "params": [
+        { "key": "B1", "label": "Ancho abajo (B1)", "help": "Ancho de la base inferior, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "B2", "label": "Ancho arriba (B2)", "help": "Ancho de la base superior, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Altura del trapecio (distancia entre las bases), en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" },
+        { "key": "form", "label": "Forma", "help": "F0: las dos bases centradas, con los lados inclinados iguales. F1: un lado vertical, perpendicular a las bases.", "type": "select", "options": [
+          { "value": "0", "label": "F0: bases centradas" }, { "value": "1", "label": "F1: lado perpendicular" }
+        ] }
+      ],
+      "description": ["{B1}/{B2}", "{H}", "G{G}", "F{form}"],
+      "length": {
+        "byParam": "form",
+        "cases": {
+          "0": "B1 + B2 + 2*hypot(H, (B1-B2)/2) + 2*G",
+          "1": "B1 + B2 + H + hypot(H, B1-B2) + 2*G"
+        }
+      },
+      "dimensions": [
+        { "label": "Ancho abajo", "value": "B1" },
+        { "label": "Ancho arriba", "value": "B2" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M20 80 H80 L66 26 H34 Z", "M34 26 L46 40"],
+        "labels": [{ "t": "B1", "x": 50, "y": 93 }, { "t": "B2", "x": 50, "y": 16 }, { "t": "H", "x": 90, "y": 54 }]
+      }
+    },
+    {
+      "code": "CH",
+      "name": "Chipa o rollo",
+      "syntax": "n CH #x W",
+      "params": [
+        { "key": "W", "label": "Peso (W)", "help": "Peso del rollo, en kg. Esta figura se pide por peso: no tiene longitud.", "type": "number", "unit": "kg", "required": true }
+      ],
+      "description": ["{W}"],
+      "length": null,
+      "unitWeight": "W",
+      "dimensions": [{ "label": "Peso", "value": "W", "unit": "kg" }],
+      "icon": {
+        "paths": [
+          "M14 46 a36 14 0 1 0 72 0 a36 14 0 1 0 -72 0",
+          "M14 54 a36 14 0 1 0 72 0 a36 14 0 1 0 -72 0"
+        ],
+        "labels": [{ "t": "W", "x": 50, "y": 86 }]
+      }
+    },
+    {
+      "code": "PQ",
+      "name": "Paquete por peso",
+      "syntax": "n PQ #x W",
+      "params": [
+        { "key": "W", "label": "Peso (W)", "help": "Peso del paquete, en kg. Esta figura se pide por peso: no tiene longitud.", "type": "number", "unit": "kg", "required": true }
+      ],
+      "description": ["{W}"],
+      "length": null,
+      "unitWeight": "W",
+      "dimensions": [{ "label": "Peso", "value": "W", "unit": "kg" }],
+      "icon": {
+        "paths": [
+          "M30 46 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+          "M46 46 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+          "M62 46 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+          "M38 60 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+          "M54 60 a8 8 0 1 0 16 0 a8 8 0 1 0 -16 0",
+          "M22 36 L84 36"
+        ],
+        "labels": [{ "t": "W", "x": 50, "y": 86 }]
+      }
+    },
+    {
+      "code": "A",
+      "name": "Acordeón",
+      "syntax": "n A #x H N1/S1 N2/S2 Gg",
+      "params": [
+        { "key": "H", "label": "Altura (H)", "help": "Altura de cada rama del acordeón, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "N1", "label": "Ramas (N1)", "help": "Número de ramas del primer tramo.", "type": "integer", "unit": "un", "required": true },
+        { "key": "S1", "label": "Separación (S1)", "help": "Separación entre ramas del primer tramo, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "N2", "label": "Ramas (N2)", "help": "Número de ramas del segundo tramo (opcional, 0 si solo hay uno).", "type": "integer", "unit": "un", "default": 0, "allowZero": true },
+        { "key": "S2", "label": "Separación (S2)", "help": "Separación entre ramas del segundo tramo, en metros.", "type": "number", "unit": "m", "default": 0, "allowZero": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" }
+      ],
+      "description": ["{H}", "{N1}/{S1}", "{N2}/{S2}", "G{G}"],
+      "length": "(N1+N2)*H + (N1-1)*S1 + N2*S2 + 2*G",
+      "lengthNote": "Supone N1 ramas unidas cada S1 y luego N2 ramas unidas cada S2",
+      "dimensions": [
+        { "label": "Altura", "value": "H" },
+        { "label": "Ramas N1", "value": "N1", "unit": "un" },
+        { "label": "S1", "value": "S1" },
+        { "label": "Ramas N2", "value": "N2", "unit": "un", "showIf": "N2" },
+        { "label": "S2", "value": "S2", "showIf": "N2" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M18 82 V24 H34 V82 H50 V24 H66 V82 H82 V24"],
+        "labels": [{ "t": "H", "x": 8, "y": 54 }, { "t": "S", "x": 26, "y": 14 }]
+      }
+    },
+    {
+      "code": "T",
+      "name": "Triángulo isósceles",
+      "syntax": "n T #x b*h Gg",
+      "params": [
+        { "key": "B", "label": "Base (B)", "help": "Base del triángulo, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "H", "label": "Altura (H)", "help": "Altura del triángulo, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" }
+      ],
+      "description": ["{B}*{H}", "G{G}"],
+      "length": "B + 2*hypot(B/2, H) + 2*G",
+      "dimensions": [
+        { "label": "Base", "value": "B" },
+        { "label": "Altura", "value": "H" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M18 80 H82 L50 24 Z", "M50 24 L42 42", "M50 24 L58 42"],
+        "labels": [{ "t": "B", "x": 50, "y": 93 }, { "t": "H", "x": 92, "y": 52 }, { "t": "G", "x": 50, "y": 12 }]
+      }
+    },
+    {
+      "code": "T2",
+      "name": "Triángulo escaleno",
+      "syntax": "n T2 #x a b c Gg",
+      "params": [
+        { "key": "a", "label": "Lado A", "help": "Largo del lado A, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "b", "label": "Lado B", "help": "Largo del lado B, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "c", "label": "Lado C", "help": "Largo del lado C, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "G", "label": "Gancho (G)", "help": "Largo de cada gancho del estribo, en metros. Se suma dos veces (uno por extremo). Vacío: se usa el de la librería según el diámetro (6 diámetros, mínimo 7,5 cm).", "type": "number", "unit": "m", "default": "hook:G", "placeholder": "Librería" }
+      ],
+      "description": ["{a}", "{b}", "{c}", "G{G}"],
+      "length": "a + b + c + 2*G",
+      "dimensions": [
+        { "label": "Lado A", "value": "a" },
+        { "label": "Lado B", "value": "b" },
+        { "label": "Lado C", "value": "c" },
+        { "label": "Gancho", "value": "G" }
+      ],
+      "icon": {
+        "paths": ["M18 80 H80 L72 18 Z", "M18 80 L36 70"],
+        "labels": [{ "t": "A", "x": 50, "y": 93 }, { "t": "B", "x": 88, "y": 50 }, { "t": "C", "x": 36, "y": 42 }]
+      }
+    },
+    {
+      "code": "M",
+      "name": "Malla electrosoldada",
+      "syntax": "n M Ref b*h b1 b2 h1 h2",
+      "noDiameter": true,
+      "params": [
+        { "key": "ref", "label": "Referencia", "help": "Referencia de la malla del fabricante, ej. Q-5. Define el diámetro y la separación de las varillas.", "type": "text", "required": true, "placeholder": "Q-5" },
+        { "key": "B", "label": "Base (B)", "help": "Ancho del panel, en metros. Vacío: el estándar de la referencia.", "type": "number", "unit": "m", "placeholder": "Estándar" },
+        { "key": "H", "label": "Altura (H)", "help": "Largo del panel, en metros. Vacío: el estándar de la referencia.", "type": "number", "unit": "m", "placeholder": "Estándar" },
+        { "key": "b1", "label": "Pelo b1", "help": "Pelo: largo que sobresalen las varillas después del último alambre, en el primer borde del ancho (b), en metros.", "type": "number", "unit": "m", "allowZero": true },
+        { "key": "b2", "label": "Pelo b2", "help": "Pelo en el segundo borde del ancho (b), en metros.", "type": "number", "unit": "m", "allowZero": true },
+        { "key": "h1", "label": "Pelo h1", "help": "Pelo en el primer borde del largo (h), en metros.", "type": "number", "unit": "m", "allowZero": true },
+        { "key": "h2", "label": "Pelo h2", "help": "Pelo en el segundo borde del largo (h), en metros.", "type": "number", "unit": "m", "allowZero": true }
+      ],
+      "description": ["{ref}", "{B}*{H}", "{b1}", "{b2}", "{h1}", "{h2}"],
+      "length": null,
+      "lengthNote": "El peso depende de la librería de mallas (no incluida)",
+      "dimensions": [
+        { "label": "Base", "value": "B", "showIf": "B" },
+        { "label": "Altura", "value": "H", "showIf": "H" }
+      ],
+      "icon": {
+        "paths": [
+          "M26 18 V84", "M42 18 V84", "M58 18 V84", "M74 18 V84",
+          "M18 26 H82", "M18 42 H82", "M18 58 H82", "M18 74 H82"
+        ],
+        "labels": [{ "t": "B", "x": 50, "y": 95 }, { "t": "H", "x": 8, "y": 50 }]
+      }
+    },
+    {
+      "code": "P",
+      "name": "Polilínea",
+      "syntax": "n P #x Gi ax by cx/dy e<alfa fx/hyFflecha Gj",
+      "params": [
+        { "key": "segments", "label": "Segmentos", "help": "Tramos separados por espacios, en metros. .5X o -.5Y: tramo horizontal o vertical. .3/.4: tramo por componentes x/y. .7<45: largo y ángulo. Agrega F y la flecha para un arco, ej. .4F.2. G, L o U al inicio o al final: gancho (con largo opcional, ej. U.25; - para doblarlo al otro lado).", "type": "text", "required": true, "placeholder": "U.2 .5Y .4F.2 -.5Y U.25", "wide": true }
+      ],
+      "description": ["{segments}"],
+      "length": { "handler": "polyline", "param": "segments" },
+      "dimensions": [{ "label": "L total", "value": "length" }],
+      "icon": {
+        "paths": ["M14 54 C4 54 4 68 14 68 H38 L58 40 H88 V30"],
+        "labels": [{ "t": "A", "x": 26, "y": 80 }, { "t": "B", "x": 42, "y": 48 }, { "t": "C", "x": 72, "y": 52 }]
+      }
+    },
+    {
+      "code": "B",
+      "name": "Barra (longitud total)",
+      "syntax": "n B #x LongitudTotal ExtremoI ExtremoJ",
+      "params": [
+        { "key": "L", "label": "Longitud total (L)", "help": "Longitud total de la barra, en metros, incluidos los dobleces de los extremos.", "type": "number", "unit": "m", "required": true },
+        { "key": "endI", "label": "Extremo I", "help": "Cómo termina la barra en ese extremo: recta, L doblez a 90°, U doblez a 180°, A anclaje, P perno o R rosca.", "type": "select", "options": [
+          { "value": "", "label": "Recto" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" },
+          { "value": "A", "label": "A (anclaje)" }, { "value": "P", "label": "P (perno)" }, { "value": "R", "label": "R (rosca)" }
+        ] },
+        { "key": "lenI", "label": "Longitud I", "help": "Largo del doblez o de la terminación del extremo I, en metros. Vacío: el de la librería. Ya está incluido en la longitud total.", "type": "number", "unit": "m", "default": "hook:$endI", "placeholder": "Librería" },
+        { "key": "endJ", "label": "Extremo J", "help": "Cómo termina la barra en ese extremo: recta, L doblez a 90°, U doblez a 180°, A anclaje, P perno o R rosca.", "type": "select", "options": [
+          { "value": "", "label": "Recto" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" },
+          { "value": "A", "label": "A (anclaje)" }, { "value": "P", "label": "P (perno)" }, { "value": "R", "label": "R (rosca)" }
+        ] },
+        { "key": "lenJ", "label": "Longitud J", "help": "Largo del doblez o de la terminación del extremo J, en metros. Vacío: el de la librería. Ya está incluido en la longitud total.", "type": "number", "unit": "m", "default": "hook:$endJ", "placeholder": "Librería" },
+        { "key": "oppositeJ", "label": "Gancho J en sentido contrario", "help": "El gancho del extremo J dobla hacia el lado contrario del gancho I (forma de Z en vez de U). No cambia la longitud.", "type": "checkbox" }
+      ],
+      "description": ["{L}", "{endI}{lenI?}", "{oppositeJ?-}{endJ}{lenJ?}"],
+      "length": "L",
+      "lengthNote": "La longitud total ya incluye los ganchos",
+      "dimensions": [
+        { "label": "L total", "value": "L" },
+        { "label": "Extremo I ({endI})", "value": "lenI", "showIf": "endI" },
+        { "label": "Extremo J ({endJ})", "value": "lenJ", "showIf": "endJ" }
+      ],
+      "icon": {
+        "paths": ["M16 36 V62 H84 V36"],
+        "labels": [{ "t": "L", "x": 50, "y": 78 }, { "t": "I", "x": 8, "y": 48 }, { "t": "J", "x": 92, "y": 48 }]
+      }
+    },
+    {
+      "code": "V",
+      "name": "Barra (longitud recta)",
+      "syntax": "n V #x LongitudRecta GanchoI GanchoJ",
+      "params": [
+        { "key": "L", "label": "Longitud recta (L)", "help": "Longitud del tramo recto, en metros, sin contar los ganchos.", "type": "number", "unit": "m", "required": true },
+        { "key": "endI", "label": "Gancho I", "help": "Cómo termina la barra en ese extremo: recta, L doblez a 90°, U doblez a 180°.", "type": "select", "options": [
+          { "value": "", "label": "Recto" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" }
+        ] },
+        { "key": "lenI", "label": "Longitud I", "help": "Largo del gancho del extremo I, en metros. Se suma a la longitud recta. Vacío: el de la librería.", "type": "number", "unit": "m", "default": "hook:$endI", "placeholder": "Librería" },
+        { "key": "endJ", "label": "Gancho J", "help": "Cómo termina la barra en ese extremo: recta, L doblez a 90°, U doblez a 180°.", "type": "select", "options": [
+          { "value": "", "label": "Recto" }, { "value": "L", "label": "L (90°)" }, { "value": "U", "label": "U (180°)" }
+        ] },
+        { "key": "lenJ", "label": "Longitud J", "help": "Largo del gancho del extremo J, en metros. Se suma a la longitud recta. Vacío: el de la librería.", "type": "number", "unit": "m", "default": "hook:$endJ", "placeholder": "Librería" },
+        { "key": "oppositeJ", "label": "Gancho J en sentido contrario", "help": "El gancho del extremo J dobla hacia el lado contrario del gancho I (forma de Z en vez de U). No cambia la longitud.", "type": "checkbox" }
+      ],
+      "description": ["{L}", "{endI}{lenI?}", "{oppositeJ?-}{endJ}{lenJ?}"],
+      "length": "L + lenI + lenJ",
+      "dimensions": [
+        { "label": "L recta", "value": "L" },
+        { "label": "Gancho I ({endI})", "value": "lenI", "showIf": "endI" },
+        { "label": "Gancho J ({endJ})", "value": "lenJ", "showIf": "endJ" }
+      ],
+      "icon": {
+        "paths": ["M24 38 C10 38 10 62 24 62 H84 V40"],
+        "labels": [{ "t": "L", "x": 54, "y": 78 }, { "t": "I", "x": 8, "y": 50 }, { "t": "J", "x": 92, "y": 50 }]
+      }
+    },
+    {
+      "code": "X",
+      "name": "Figura especial",
+      "syntax": "n X #x L N90°",
+      "params": [
+        { "key": "L", "label": "Longitud total (L)", "help": "Longitud total de la barra, en metros.", "type": "number", "unit": "m", "required": true },
+        { "key": "N90", "label": "Dobleces a 90°", "help": "Número de dobleces a 90° que tiene la figura. Es informativo: no cambia la longitud.", "type": "integer", "unit": "un", "required": true, "allowZero": true }
+      ],
+      "description": ["{L}", "{N90}"],
+      "length": "L",
+      "dimensions": [
+        { "label": "L total", "value": "L" },
+        { "label": "Dobleces 90°", "value": "N90", "unit": "un" }
+      ],
+      "icon": {
+        "paths": ["M10 70 L28 34 L46 70 L64 34 L82 70"],
+        "labels": [{ "t": "L", "x": 50, "y": 88 }, { "t": "N90°", "x": 50, "y": 20 }]
+      }
+    }
+  ]
+}

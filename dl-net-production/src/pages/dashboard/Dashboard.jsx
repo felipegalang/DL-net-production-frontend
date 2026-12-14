@@ -1,18 +1,23 @@
 import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
 import Topbar from '../../components/topbar/Topbar'
-import './dashboard.css'
 import DashboardUsers from './DashboardUsers'
 import DashboardCustomers from './DashboardCustomers'
+import './dashboard.css'
 
-export const Dashboard = (props) => {
 
-    const [environment, setEnvironment] = useState('users');
+// Shows the dashboard of the logged-in environment: users (gestores) or customers
+function Dashboard(props) {
+
+    //From redux
+    const login = props.state.login
+
+    const [environment, setEnvironment] = useState('users')
+
 
     useEffect(() => {
-        console.log('props.state', props.state)
-        setEnvironment(props.state.login.environment)
-    }, [props.state]);
+        setEnvironment(login.environment)
+    }, [props.state])
 
 
     return (
@@ -20,11 +25,11 @@ export const Dashboard = (props) => {
             <Topbar />
 
             <div className="dashboard_container">
-                    {environment == 'users' ? (
-                        <DashboardUsers />
-                    ): (
-                        <DashboardCustomers />
-                    )}
+                {environment == 'users' ? (
+                    <DashboardUsers />
+                ) : (
+                    <DashboardCustomers />
+                )}
             </div>
         </>
     )

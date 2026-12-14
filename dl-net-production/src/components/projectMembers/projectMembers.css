@@ -1,0 +1,336 @@
+.members_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+  padding: 20px 24px;
+  background-color: #3a3a3a;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-family: "Open Sans";
+}
+
+.members_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.members_header h2 {
+  margin: 0;
+  font-size: 16px;
+  color: #3b8fd6;
+}
+
+.add_member {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.add_member_row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.add_member_row input {
+  width: 260px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #e6e6e6;
+  color: #333;
+  font: inherit;
+  font-size: 12px;
+}
+
+.add_member_row input:focus {
+  outline: none;
+  border-color: #3b8fd6;
+}
+
+.add_member_row button {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #4caf28;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add_member_row button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.members_panel .hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.members_error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(255, 59, 48, 0.15);
+  color: #ff8a80;
+  font-size: 12px;
+}
+
+.members_message {
+  margin: 10px 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+.members_table_wrapper {
+  overflow-x: auto;
+  background-color: white;
+}
+
+.members_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.members_table th {
+  padding: 8px 6px;
+  background-color: #555;
+  color: white;
+  font-weight: bold;
+  cursor: default;
+}
+
+.members_table td {
+  padding: 8px 6px;
+  color: #333;
+}
+
+.members_table tbody tr:nth-child(even) {
+  background-color: #e8e8e8;
+}
+
+.members_table tr.saving {
+  opacity: 0.5;
+}
+
+.members_table .user_col {
+  min-width: 200px;
+  text-align: left;
+}
+
+.members_table .member_name {
+  display: block;
+  font-weight: bold;
+}
+
+.members_table .member_name .me {
+  font-weight: normal;
+  color: #777;
+}
+
+.members_table .member_email {
+  display: block;
+  color: #666;
+}
+
+.members_table .permission_cell input {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #3b8fd6;
+}
+
+.members_table .permission_cell input:disabled {
+  cursor: default;
+}
+
+.members_table .actions_cell {
+  width: 110px;
+  white-space: nowrap;
+}
+
+.members_table .remove {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: #c62828;
+  cursor: pointer;
+}
+
+.members_table .remove:hover {
+  background-color: #fdecea;
+}
+
+.members_table .confirm_remove {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.members_table .confirm_remove button {
+  padding: 3px 8px;
+  border: none;
+  border-radius: 3px;
+  background-color: #ddd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.members_table .confirm_remove .danger {
+  background-color: #c62828;
+  color: white;
+}
+
+/* ---------- Invitations ---------- */
+
+.members_notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(76, 175, 40, 0.15);
+  color: #a5d68f;
+  font-size: 12px;
+}
+
+.members_notice.warning {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffd761;
+}
+
+.members_notice button {
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  background: none;
+  color: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.invitations h3 {
+  margin: 8px 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.invitations_table .expired {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.invitations_table .invite_actions {
+  white-space: nowrap;
+}
+
+.invitations_table .invite_actions button {
+  margin: 0 2px;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 3px;
+  background-color: #ddd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.invitations_table .invite_actions button.danger {
+  background-color: #c62828;
+  color: white;
+}
+
+.invitations_table .invite_actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Permissions of a new member / invitation ---------- */
+
+.new_permissions {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.new_permissions legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: bold;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.permission_checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.permission_checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: white;
+  cursor: pointer;
+}
+
+.permission_checks input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #3b8fd6;
+  cursor: pointer;
+}
+
+.permission_checks input:disabled,
+.permission_checks input:disabled + * {
+  cursor: default;
+}
+
+.add_member .hint {
+  margin: 0;
+}
+
+/* Invitation with unsaved permission changes */
+.members_table tr.dirty td {
+  background-color: #fff8e1;
+}
+
+.invitations_table .invite_actions button.primary {
+  background-color: #4caf28;
+  color: white;
+  font-weight: bold;
+}
+
+.members_table .confirm_remove .save {
+  background-color: #4caf28;
+  color: white;
+  font-weight: bold;
+}
+
+.members_table .confirm_remove button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.members_panel .unsaved_hint {
+  margin: 0;
+  font-size: 11px;
+  color: #ffd761;
+}

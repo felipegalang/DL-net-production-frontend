@@ -1,31 +1,31 @@
-import { NavLink, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux';
+import { NavLink, useNavigate } from 'react-router-dom';
 import './topbar.css';
-import { useEffect, useState } from 'react';
-
-export const Topbar = () => {
-
-    const navigate = useNavigate();
 
 
-    const [loginData, setLoginData] = useState();
+function Topbar() {
+
+    //Hooks
+    const navigate = useNavigate()
+
+    const [loginData, setLoginData] = useState()
 
 
-    // USE EFFECT
-    useEffect(() => {
-        const data = JSON.parse(localStorage.getItem("login"));
-        console.log("data", data)
-
-        if (data) {
-            setLoginData(data);
-        }
-    }, []);
-
-
+    //Functions
     const signout = () => {
-        localStorage.removeItem("login");
-        navigate("/", { replace: true });
+        localStorage.removeItem("login")
+        navigate("/", { replace: true })
     }
+
+
+    useEffect(() => {
+        const data = JSON.parse(localStorage.getItem("login"))
+        if (data) {
+            setLoginData(data)
+        }
+    }, [])
+
 
     return (
         <div className="topbar_container">
@@ -70,7 +70,7 @@ export const Topbar = () => {
 
             </div>
         </div>
-    );
-};
+    )
+}
 
-export default connect(null, null)(Topbar);
+export default connect(null, null)(Topbar)

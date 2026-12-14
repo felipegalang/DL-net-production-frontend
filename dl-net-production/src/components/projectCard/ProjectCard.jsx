@@ -1,7 +1,8 @@
-import './projectCard.css';
+import React from 'react'
 import logo from '../../assets/images/DLNet logo.png';
 import networkIcon from '../../assets/images/Network icon.svg';
 import flejes from '../../assets/images/flejes 3.png';
+import './projectCard.css';
 
 
 // Formats a Date (or date string) as "17/05/2023, 13:20:32"
@@ -10,10 +11,18 @@ const formatDate = (date) => {
     return new Date(date).toLocaleString("es-ES");
 }
 
-export const ProjectCard = ({ name, lastOpened, createdAt, onClick }) => {
+
+function ProjectCard(props) {
+
+    //From props
+    const name = props.name
+    const lastOpened = props.lastOpened
+    const createdAt = props.createdAt
+    // props.onClick()
+
 
     return (
-        <div className="projectcard_container" onClick={onClick}>
+        <div className="projectcard_container" onClick={props.onClick}>
             <div className="header">
                 <div className="title">
                     {name}
@@ -33,7 +42,7 @@ export const ProjectCard = ({ name, lastOpened, createdAt, onClick }) => {
                 </div>
             </div>
         </div>
-    );
-};
+    )
+}
 
-export default ProjectCard;
+export default ProjectCard

@@ -1,0 +1,189 @@
+import React, { useEffect, useState } from 'react'
+import RebarSheetRow from './RebarSheetRow';
+import RebarSheetEditor from '../rebarSheetEditor/RebarSheetEditor';
+import ProjectMembersPanel from '../projectMembers/ProjectMembersPanel';
+import { apiFetch, CONNECTION_ERROR } from '../../api';
+import { can } from '../../permissions';
+import './rebarSheets.css';
+
+
+// Project dashboard: title and two tabs
+//   Cartillas  search and one expandable row per rebar sheet (+ create)
+//   Usuarios   members and permissions (only with manage_users or manage_permissions)
+// What is shown depends on project.permissions (the logged-in user's permissions).
+function RebarSheetsView(props) {
+
+    //From props
+    const project = props.project                   // selected project ({ id, name, permissions, ... })
+    const permissions = project.permissions ?? []
+    // props.onBack()                  back to the project list
+    // props.onProjectChange(project)  the user's own permissions changed
+    // props.onLeft()                  the user removed themselves from the project
+
+    const canView = can(permissions, 'view_sheets')
+    const canRequest = can(permissions, 'request_sheets')
+    const canSeeMembers = can(permissions, 'manage_users') || can(permissions, 'manage_permissions')
+
+    const [rebarSheets, setRebarSheets] = useState([])
+    const [search, setSearch] = useState('')
+
+    //To show Components
+    const [tab, setTab] = useState('sheets')            // 'sheets' | 'members'
+    const [isCreating, setIsCreating] = useState(false)  // rebar sheet editor open
+    const [isLoading, setIsLoading] = useState(false)
+
+    const [error, setError] = useState({
+        isError: false
+    })
+
+
+    const fetchToGetRebarSheets = async () => {
+
+        setIsLoading(true)
+        setError({ isError: false })
+
+        try {
+            const request = await apiFetch(`/projects/${project.id}/rebar-sheets`, {
+                method: 'GET'
+            })
+
+            setIsLoading(false)
+
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al cargar las cartillas. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: 'No fue posible cargar las cartillas', serverResponse: response })
+                } else {
+                    setRebarSheets(response)
+                }
+            }
+        } catch (error) {
+            console.error('fetchToGetRebarSheets error:', error)
+            setIsLoading(false)
+            setError({ isError: true, message: CONNECTION_ERROR })
+        }
+    }
+
+
+    useEffect(() => {
+        if (canView) {
+            fetchToGetRebarSheets()
+        }
+    }, [project.id, canView])
+
+    // If the user loses a permission while on a tab or panel that needs it
+    useEffect(() => {
+        if (tab === 'members' && !canSeeMembers) setTab('sheets')
+        if (isCreating && !canRequest) setIsCreating(false)
+    }, [tab, canSeeMembers, isCreating, canRequest])
+
+
+    const filtered = rebarSheets.filter((sheet) =>
+        sheet.name.toLowerCase().includes(search.trim().toLowerCase())
+    )
+
+    const showSheetsToolbar = tab === 'sheets' && !isCreating && canView
+    const showList = canView && !isLoading && !error.isError
+
+
+    return (
+        <div className="rebarsheets_view">
+            <div className="rebarsheets_header">
+                <button type="button" className="back" onClick={() => props.onBack()}>
+                    ← Proyectos
+                </button>
+
+                <h1 className="project_name">{project.name}</h1>
+
+                {showSheetsToolbar && canRequest && (
+                    <button type="button" className="new_sheet" onClick={() => setIsCreating(true)}>
+                        + Nueva cartilla
+                    </button>
+                )}
+
+                {canSeeMembers && !isCreating && (
+                    <div className="project_tabs" role="tablist">
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={tab === 'sheets'}
+                            className={tab === 'sheets' ? 'active' : ''}
+                            onClick={() => setTab('sheets')}
+                        >
+                            Cartillas
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected={tab === 'members'}
+                            className={tab === 'members' ? 'active' : ''}
+                            onClick={() => setTab('members')}
+                        >
+                            Usuarios
+                        </button>
+                    </div>
+                )}
+
+                {showSheetsToolbar && <input
+                    type="search"
+                    className="search"
+                    placeholder="Nombre de la cartilla"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                />}
+            </div>
+
+            {tab === 'members' && canSeeMembers && (
+                <ProjectMembersPanel
+                    project={project}
+                    onMyPermissionsChange={(newPermissions) => props.onProjectChange({ ...project, permissions: newPermissions })}
+                    onLeft={() => props.onLeft()}
+                />
+            )}
+
+            {tab === 'sheets' && isCreating && (
+                <RebarSheetEditor
+                    projectId={project.id}
+                    onCancel={() => setIsCreating(false)}
+                    onSaved={(sheet) => {
+                        setRebarSheets([sheet, ...rebarSheets])
+                        setIsCreating(false)
+                    }}
+                />
+            )}
+
+            {tab === 'sheets' && !isCreating && <div className="rebarsheets_list">
+                {!canView && (
+                    <p className="message">No tienes permiso para ver las cartillas de este proyecto.</p>
+                )}
+
+                {canView && isLoading && <p className="message">Cargando cartillas...</p>}
+
+                {canView && !isLoading && error.isError && <p className="message error">{error.message}</p>}
+
+                {showList && rebarSheets.length === 0 && (
+                    <p className="message">Este proyecto todavía no tiene cartillas</p>
+                )}
+
+                {showList && rebarSheets.length > 0 && filtered.length === 0 && (
+                    <p className="message">Ninguna cartilla coincide con "{search}"</p>
+                )}
+
+                {canView && filtered.map((sheet) => (
+                    <RebarSheetRow
+                        key={sheet.id}
+                        sheet={sheet}
+                        permissions={permissions}
+                        onUpdated={(updated) => setRebarSheets((prev) =>
+                            prev.map((s) => (s.id === updated.id ? { ...s, ...updated } : s))
+                        )}
+                    />
+                ))}
+            </div>}
+        </div>
+    )
+}
+
+export default RebarSheetsView

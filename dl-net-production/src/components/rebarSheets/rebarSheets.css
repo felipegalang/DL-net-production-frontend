@@ -1,0 +1,448 @@
+.rebarsheets_view {
+  width: 100%;
+  padding-right: 20px;
+  box-sizing: border-box;
+  font-family: "Open Sans";
+}
+
+/* ---------- Header: project name + search ---------- */
+
+.rebarsheets_header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 0 20px;
+}
+
+.rebarsheets_header .back {
+  position: absolute;
+  left: 0;
+  top: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: rgba(30, 60, 80, 0.1);
+  color: #1e4e6e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rebarsheets_header .new_sheet {
+  position: absolute;
+  right: 0;
+  top: 10px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #4caf28;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rebarsheets_header .new_sheet:hover {
+  background-color: #3e9420;
+}
+
+.rebarsheets_header .project_tabs {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: rgba(30, 60, 80, 0.1);
+}
+
+.rebarsheets_header .project_tabs button {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: #1e4e6e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rebarsheets_header .project_tabs button.active {
+  background-color: #1e4e6e;
+  color: white;
+}
+
+.rebarsheets_header .back:hover {
+  background-color: rgba(30, 60, 80, 0.2);
+}
+
+.rebarsheets_header .project_name {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 32px;
+  color: #1e4e6e;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.rebarsheets_header .search {
+  width: 260px;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 16px;
+  background-color: white;
+  text-align: center;
+  font-size: 12px;
+}
+
+.rebarsheets_header .search:focus {
+  outline: 2px solid #3b8fd6;
+}
+
+/* ---------- List ---------- */
+
+.rebarsheets_list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 40px;
+}
+
+.rebarsheets_view .message {
+  font-size: 13px;
+  color: #555;
+  text-align: center;
+}
+
+.rebarsheets_view .message.error {
+  color: #c62828;
+}
+
+.rebarsheet_row {
+  background-color: #3a3a3a;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.rebarsheet_row .summary {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.rebarsheet_row .summary:hover {
+  background-color: #444;
+}
+
+.rebarsheet_row .summary:focus-visible {
+  outline: 2px solid #3b8fd6;
+  outline-offset: -2px;
+}
+
+.rebarsheet_row .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rebarsheet_row .field .label {
+  font-size: 10px;
+  color: #3b8fd6;
+}
+
+.rebarsheet_row .field .value {
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rebarsheet_row .field .value.bad { color: #ff3b30; }
+.rebarsheet_row .field .value.warn { color: #ffb74d; }
+.rebarsheet_row .field .value.good { color: #4cd964; }
+
+/* ---------- Expanded detail ---------- */
+
+.rebarsheet_row .detail {
+  margin: 0 40px 20px;
+  padding: 10px 40px 30px;
+  background-color: white;
+}
+
+.rebarsheet_row .delivery {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  margin: 0 auto 40px;
+  max-width: 680px;
+  padding: 14px 24px;
+  border: 2px solid #e0e0e0;
+  border-radius: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.rebarsheet_row .delivery_logo {
+  width: 110px;
+}
+
+.rebarsheet_row .delivery_fields {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 11px;
+}
+
+.rebarsheet_row .delivery_fields .label {
+  color: #333;
+  white-space: nowrap;
+}
+
+.rebarsheet_row .delivery_fields .pill {
+  min-height: 15px;
+  padding: 1px 10px;
+  border-radius: 8px;
+  background-color: #e6e6e6;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rebarsheet_row .delivery_fields .pill.wide {
+  grid-column: span 3;
+}
+
+.rebarsheet_row .lines {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10px;
+  text-align: center;
+}
+
+.rebarsheet_row .lines th {
+  padding: 6px;
+  background-color: #555;
+  color: white;
+  font-weight: bold;
+}
+
+.rebarsheet_row .lines td {
+  padding: 8px 6px;
+  color: #333;
+}
+
+.rebarsheet_row .lines tbody tr:nth-child(even) {
+  background-color: #e8e8e8;
+}
+
+.rebarsheet_row .lines td.dimensions {
+  line-height: 1.3;
+}
+
+.rebarsheet_row .lines td.done {
+  background-color: #c8e6c9;
+}
+
+.rebarsheet_row .lines td.pending {
+  background-color: #ecd5c0;
+}
+
+/* ---------- Reception ---------- */
+
+/* Quantity columns (total, received, remaining, to receive) share one width */
+.rebarsheet_row .lines .qty {
+  width: 150px;
+  min-width: 150px;
+  max-width: 150px;
+  box-sizing: border-box;
+}
+
+.rebarsheet_row .lines th.to_receive_header {
+  outline: 2px solid white;
+  outline-offset: -4px;
+  border-radius: 6px;
+}
+
+/* The input fills the whole cell: no cell padding, and height: 1px on the
+   cell lets the input's height: 100% follow the row height */
+.rebarsheet_row .lines td.to_receive {
+  height: 1px;
+  padding: 0;
+}
+
+.rebarsheet_row .lines td.to_receive input {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 32px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0 6px;
+  border: 1px solid #bbb;
+  border-radius: 0;
+  /* Transparent so the cell keeps the row's background (striped rows) */
+  background-color: transparent;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+}
+
+.rebarsheet_row .lines td.to_receive input:focus {
+  outline: none;
+  border-color: #3b8fd6;
+}
+
+.rebarsheet_row .lines td.to_receive input.invalid {
+  border-color: #e53935;
+  color: #e53935;
+}
+
+.rebarsheet_row .reception_actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.rebarsheet_row .reception_actions .message {
+  margin: 0;
+}
+
+.rebarsheet_row .reception_actions .buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.rebarsheet_row .reception_actions button {
+  min-width: 150px;
+  padding: 6px 20px;
+  border: none;
+  border-radius: 2px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rebarsheet_row .reception_actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.rebarsheet_row .reception_actions .cancel {
+  background-color: black;
+}
+
+.rebarsheet_row .reception_actions .confirm {
+  background-color: #4caf28;
+}
+
+/* ---------- Movement history ---------- */
+
+.rebarsheet_row .movement_history {
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+}
+
+.rebarsheet_row .movement_history h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #1e4e6e;
+}
+
+.rebarsheet_row .movement_history .history_note {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-style: italic;
+  color: #777;
+}
+
+.rebarsheet_row .movements {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: left;
+}
+
+.rebarsheet_row .movements th {
+  padding: 6px 8px;
+  background-color: #555;
+  color: white;
+}
+
+.rebarsheet_row .movements td {
+  padding: 6px 8px;
+  color: #333;
+}
+
+.rebarsheet_row .movements tbody tr:nth-child(even) {
+  background-color: #f0f0f0;
+}
+
+.rebarsheet_row .movements tr.returned td {
+  color: #999;
+}
+
+.rebarsheet_row .movements td.type {
+  font-weight: bold;
+}
+
+.rebarsheet_row .movements td.type.received { color: #2e7d32; }
+.rebarsheet_row .movements td.type.reverted { color: #c62828; }
+.rebarsheet_row .movements tr.returned td.type { color: #999; }
+
+.rebarsheet_row .movements .tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 8px;
+  background-color: #eee;
+  font-size: 10px;
+  font-weight: normal;
+  color: #777;
+}
+
+.rebarsheet_row .movements .history_actions {
+  width: 150px;
+  text-align: right;
+}
+
+.rebarsheet_row .movements button {
+  padding: 3px 10px;
+  border: none;
+  border-radius: 3px;
+  background-color: #ddd;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rebarsheet_row .movements button.revert {
+  background-color: #fbe9e7;
+  color: #c62828;
+  font-weight: bold;
+}
+
+.rebarsheet_row .movements button.danger {
+  background-color: #c62828;
+  color: white;
+}
+
+.rebarsheet_row .movements button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.rebarsheet_row .movements .confirm_revert {
+  display: inline-flex;
+  gap: 4px;
+}

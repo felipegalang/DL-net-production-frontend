@@ -1,92 +1,116 @@
-import React, { use, useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux'
-import Topbar from '../../components/topbar/Topbar'
 import { NavLink, useNavigate } from 'react-router-dom';
-import { useDispatch } from "react-redux";
+import Topbar from '../../components/topbar/Topbar'
+import { CONNECTION_ERROR } from '../../api';
 
 import './register.css'
 
-export const Register = (props) => {
 
-    // Redux
-    const { login } = props
-
-    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-
-    const navigate = useNavigate();
+// Spanish text for the errors of the register routes
+const REGISTER_ERRORS = {
+    'Email already exists': 'Ya existe una cuenta con ese email. Inicia sesión o usa otro email.'
+}
 
 
-    const [environment, setEnvironment] = useState('customers'); // 'customers' or 'users'
-    const [registerObject, setRegisterObject] = useState({ name: '', email: '', password: '', confirmPassword: '' });
-    const [error, setError] = useState('');
+function Register(props) {
 
-    // USE EFFECT
-    useEffect(() => {
-        const data = JSON.parse(localStorage.getItem("login"));
+    //Hooks
+    const navigate = useNavigate()
 
-        console.log("data", data)
-        if (data) {
-            login(data);
-            navigate("/dashboard", { replace: true });
+    //From redux
+    // props.login(data)  saves the session in redux
+
+    const BACKEND_URL = import.meta.env.VITE_BACKEND_URL
+
+    const [environment, setEnvironment] = useState('customers') // 'customers' or 'users'
+    // ?email= comes from the invitation page: the account must use the invited email
+    const [registerObject, setRegisterObject] = useState(() => ({
+        name: '',
+        email: new URLSearchParams(window.location.search).get('email') ?? '',
+        password: '',
+        confirmPassword: ''
+    }))
+
+    //To show Components
+    const [isLoading, setIsLoading] = useState(false)
+    const [isRegistered, setIsRegistered] = useState(false)
+
+    const [error, setError] = useState({
+        isError: false
+    })
+
+
+    const fetchToRegister = async () => {
+
+        setIsLoading(true)
+        setError({ isError: false })
+
+        const formData = {
+            "name": registerObject.name.trim(),
+            "email": registerObject.email.trim(),
+            "password": registerObject.password
         }
-    }, []);
 
+        try {
+            const request = await fetch(`${BACKEND_URL}/${environment}/register`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
 
-    // FUNCTIONS
+            setIsLoading(false)
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        fetchRegister();
-    };
-
-    const fetchRegister = async () => {
-        console.log('fetchRegister')
-        if (registerObject.password == registerObject.confirmPassword) {
-            let registerInfo = {
-                name: registerObject.name,
-                email: registerObject.email,
-                password: registerObject.password,
-            }
-            console.log("registerInfo", registerInfo)
-            try {
-                const response = await fetch(`${BACKEND_URL}/${environment}/register`, {
-                    method: 'POST',
-                    credentials: 'include',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(registerInfo)
-                });
-
-                console.log("response", response);
-
-                if (!response.ok) {
-                    throw new Error(`HTTP error! Status: ${response.status}`);
+            if (request.status === 500) {
+                setError({ isError: true, message: 'El servidor tuvo un problema al crear la cuenta. Intenta de nuevo.' })
+            } else {
+                const response = await request.json()
+                if (request.status > 300) {
+                    setError({ isError: true, message: REGISTER_ERRORS[response.message] ?? 'No fue posible crear la cuenta.', serverResponse: response })
+                } else {
+                    setIsRegistered(true)
                 }
-
-                const data = await response.json();
-                console.log('Response:', data);
-
-                // // const dispatch = useDispatch();
-
-                // login(data);
-                // localStorage.setItem("login", JSON.stringify(data));
-
-            } catch (error) {
-                console.log("no entra")
-                console.error('Fetch error:', error);
             }
-
-        } else {
-            setError("Passwords do not match");
+        } catch (error) {
+            console.error('fetchToRegister error:', error)
+            setIsLoading(false)
+            setError({ isError: true, message: CONNECTION_ERROR })
         }
-    };
+    }
 
+
+    //Functions
+    const handleSubmit = (e) => {
+        e.preventDefault()
+        if (!registerObject.name.trim() || !registerObject.email.trim() || !registerObject.password) {
+            setError({ isError: true, message: 'Completa el nombre, el email y la contraseña.' })
+            return
+        }
+        if (registerObject.password !== registerObject.confirmPassword) {
+            setError({ isError: true, message: 'Las contraseñas no coinciden.' })
+            return
+        }
+        fetchToRegister()
+    }
 
     const formHandler = (e, field) => {
-        setError('');
-        setRegisterObject({ ...registerObject, [field]: e.target.value });
+        setError({ isError: false })
+        setRegisterObject({ ...registerObject, [field]: e.target.value })
     }
+
+
+    // Already logged in: go to the dashboard
+    useEffect(() => {
+        const data = JSON.parse(localStorage.getItem("login"))
+        if (data) {
+            props.login(data)
+            navigate("/dashboard", { replace: true })
+        }
+    }, [])
+
 
     return (
         <>
@@ -132,53 +156,60 @@ export const Register = (props) => {
                                 Acceso inteligente a tu información bancaria.
                             </p>
 
-                            <form className="register_form" onSubmit={handleSubmit}>
-                                <input
-                                    type="text"
-                                    placeholder="Nombre"
-                                    value={registerObject.name}
-                                    onChange={(e) =>
-                                        formHandler(e, 'name')
-                                    }
-                                />
-
-                                <input
-                                    type="email"
-                                    placeholder="Email"
-                                    value={registerObject.email}
-                                    onChange={(e) =>
-                                        formHandler(e, 'email')
-                                    }
-                                />
-
-                                <input
-                                    type="password"
-                                    placeholder="Password"
-                                    value={registerObject.password}
-                                    onChange={(e) =>
-                                        formHandler(e, 'password')
-                                    }
-                                />
-
-                                <input
-                                    type="password"
-                                    placeholder="Confirm Password"
-                                    value={registerObject.confirmPassword}
-                                    onChange={(e) =>
-                                        formHandler(e, 'confirmPassword')
-                                    }
-                                />
-
-                                {error && <p className="error_message" style={{ color: 'red' }}>{error}</p>}
-
-                                <div className="options">
-                                    <NavLink to="/login">Ya tengo cuenta</NavLink>
+                            {isRegistered ? (
+                                <div className="register_form">
+                                    <p className="success_message" role="status" style={{ color: 'green' }}>
+                                        Cuenta creada. Ya puedes iniciar sesión con {registerObject.email}.
+                                    </p>
+                                    <button type="button" className="register_btn" onClick={() => navigate('/login')}>
+                                        Iniciar sesión
+                                    </button>
                                 </div>
+                            ) : (
+                                <form className="register_form" onSubmit={handleSubmit}>
+                                    <input
+                                        type="text"
+                                        placeholder="Nombre"
+                                        value={registerObject.name}
+                                        onChange={(e) => formHandler(e, 'name')}
+                                        disabled={isLoading}
+                                    />
 
-                                <button type="submit" className="register_btn">
-                                    Registrarme
-                                </button>
-                            </form>
+                                    <input
+                                        type="email"
+                                        placeholder="Email"
+                                        value={registerObject.email}
+                                        onChange={(e) => formHandler(e, 'email')}
+                                        disabled={isLoading}
+                                    />
+
+                                    <input
+                                        type="password"
+                                        placeholder="Password"
+                                        value={registerObject.password}
+                                        onChange={(e) => formHandler(e, 'password')}
+                                        disabled={isLoading}
+                                    />
+
+                                    <input
+                                        type="password"
+                                        placeholder="Confirm Password"
+                                        value={registerObject.confirmPassword}
+                                        onChange={(e) => formHandler(e, 'confirmPassword')}
+                                        disabled={isLoading}
+                                    />
+
+                                    {error.isError && <p className="error_message" role="alert" style={{ color: 'red' }}>{error.message}</p>}
+
+                                    <div className="options">
+                                        <NavLink to="/login">Ya tengo cuenta</NavLink>
+                                    </div>
+
+                                    <button type="submit" className="register_btn" disabled={isLoading}>
+                                        {isLoading ? 'Creando cuenta...' : 'Registrarme'}
+                                    </button>
+                                </form>
+                            )}
 
                         </div>
                     </div>

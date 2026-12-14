@@ -1,27 +1,27 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react'
 import Plot from "react-plotly.js";
 
-export default function Chart(props) {
 
-    // console.log("props", props);
+// Line chart of a history ([{ date, [attribute]: value }])
+function Chart(props) {
 
-    const [data, setData] = useState(props.data);
-    const [attribute, setAttribute] = useState(props.attribute);
+    //From props
+    const [data, setData] = useState(props.data)
+    const [attribute, setAttribute] = useState(props.attribute)
 
-    const [x, setX] = useState();
-    const [y, setY] = useState();
+    const [x, setX] = useState()
+    const [y, setY] = useState()
 
 
-    // Effects
     useEffect(() => {
-        setData(props.data);
+        setData(props.data)
         setAttribute(props.attribute)
-    }, [props]);
+    }, [props])
 
     useEffect(() => {
-        setX(data.map(item => item.date));
-        setY(data.map(item => item[attribute]));
-    }, [data]);
+        setX(data.map(item => item.date))
+        setY(data.map(item => item[attribute]))
+    }, [data])
 
 
     return (
@@ -48,5 +48,7 @@ export default function Chart(props) {
             style={{ width: "100%", height: "500px" }}
             useResizeHandler
         />
-    );
+    )
 }
+
+export default Chart

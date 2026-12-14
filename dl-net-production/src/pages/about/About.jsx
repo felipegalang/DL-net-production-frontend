@@ -2,7 +2,9 @@ import React from 'react'
 import { connect } from 'react-redux'
 import Topbar from '../../components/topbar/Topbar'
 
-export const About = (props) => {
+
+function About() {
+
     return (
         <>
             <Topbar />

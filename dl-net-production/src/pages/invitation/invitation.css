@@ -1,0 +1,94 @@
+.invitation_container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 80px 16px 16px;
+  box-sizing: border-box;
+  background-image: url("../../assets/images/entrance.jpg");
+  background-size: cover;
+  background-position: center;
+  font-family: "Open Sans";
+}
+
+.invitation_card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 440px;
+  padding: 28px 32px;
+  border-radius: 8px;
+  background-color: #3a3a3a;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  color: white;
+}
+
+.invitation_card h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #3b8fd6;
+}
+
+.invitation_text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.invitation_details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+}
+
+.invitation_details dt {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.invitation_details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.invitation_error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 4px;
+  background-color: rgba(255, 59, 48, 0.15);
+  color: #ff8a80;
+  font-size: 12px;
+}
+
+.invitation_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.invitation_card button {
+  padding: 8px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: none;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.invitation_card button.primary {
+  align-self: flex-start;
+  border-color: #4caf28;
+  background-color: #4caf28;
+  font-weight: bold;
+}
+
+.invitation_card button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

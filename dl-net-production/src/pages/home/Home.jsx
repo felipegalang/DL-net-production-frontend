@@ -4,12 +4,18 @@ import Topbar from '../../components/topbar/Topbar'
 import './home.css'
 
 
-const Home = ({ count, increment, decrement }) => {
+function Home(props) {
+
+    //From redux
+    const count = props.count
+    // props.increment()
+    // props.decrement()
+
 
     useEffect(() => {
         console.log("home")
     }, [])
-    
+
 
     return (
         <>
@@ -22,8 +28,8 @@ const Home = ({ count, increment, decrement }) => {
             <div className="home_container">
                 <h1>Redux Counter</h1>
                 <div className="card">
-                    <button onClick={increment}>Increment</button>
-                    <button onClick={decrement}>Decrement</button>
+                    <button onClick={props.increment}>Increment</button>
+                    <button onClick={props.decrement}>Decrement</button>
                     <p>Count: {count}</p>
                 </div>
             </div>
