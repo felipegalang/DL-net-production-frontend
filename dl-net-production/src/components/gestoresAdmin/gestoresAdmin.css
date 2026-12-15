@@ -48,3 +48,27 @@
 .members_table .gestor_actions {
   width: 170px;
 }
+
+.gestor_select {
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  background-color: white;
+  color: #333;
+  font: inherit;
+  font-size: 11px;
+}
+
+.add_member_row .gestor_select {
+  padding: 6px 10px;
+  border-radius: 12px;
+  background-color: #e6e6e6;
+  font-size: 12px;
+}
+
+.gestor_select:disabled {
+  border-color: transparent;
+  background: none;
+  color: #333;
+  appearance: none;
+}

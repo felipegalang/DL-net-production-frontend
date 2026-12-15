@@ -1,15 +1,22 @@
 import React, { useEffect, useState } from 'react'
 import { apiFetch, getSession, CONNECTION_ERROR } from '../../api';
 import { STATUS_LABELS, translateGestorError } from './gestorErrors';
+import { MILL_ROLES } from '../steelMills/millRoles';
 import EnableGestorForm from './EnableGestorForm';
 import '../projectMembers/projectMembers.css';
 import './gestoresAdmin.css';
 
 
-// Super user panel: enables the emails that can register as gestores,
-// disables / re-enables them and gives or removes the super user role.
+// Gestores panel: enables the emails that can register as gestores, with
+// their steel mill and role, and disables / re-enables them.
+//   super user  every gestor; can move gestores between mills and give super user
+//   mill_admin  the gestores of its own mill (role, disable, delete pending)
 // The backend enforces the same rules (user.controllers.js); here they only decide what is shown.
 function GestoresAdminPanel(props) {
+
+    //From props
+    const me = props.me                 // GET /users/me
+    const mills = props.mills ?? []     // super user: mills to assign
 
     const myId = getSession()?.id
 
@@ -122,6 +129,15 @@ function GestoresAdminPanel(props) {
 
 
     //Functions
+    // Mirrors the backend (user.controllers.js -> canManage)
+    const canManage = (gestor) => me.is_superuser
+        || (!gestor.is_superuser && gestor.steel_mill_id !== null && gestor.steel_mill_id === me.steel_mill_id)
+
+    // Super user: "" = without mill (only for a super user)
+    const changeMill = (gestor, value) => fetchToUpdateGestor(gestor, value
+        ? { steel_mill_id: Number(value), mill_role: gestor.mill_role ?? 'viewer' }
+        : { steel_mill_id: null })
+
     const formatDate = (value) => (value ? new Date(value).toLocaleString('es-CO', { dateStyle: 'medium', timeStyle: 'short' }) : '—')
 
     const accessLabel = (gestor) => {
@@ -141,10 +157,12 @@ function GestoresAdminPanel(props) {
     return (
         <div className="members_panel gestores_panel">
             <div className="members_header">
-                <h2>Gestores habilitados</h2>
+                <h2>{me.is_superuser ? 'Gestores habilitados' : `Gestores de ${me.steel_mill_name}`}</h2>
             </div>
 
             <EnableGestorForm
+                me={me}
+                mills={mills}
                 onEnabled={(gestor) => setGestores((prev) => [gestor, ...prev])}
             />
 
@@ -158,9 +176,11 @@ function GestoresAdminPanel(props) {
                         <thead>
                             <tr>
                                 <th className="user_col">Gestor</th>
+                                <th>Siderúrgica</th>
+                                <th>Rol</th>
                                 <th>Estado</th>
                                 <th>Acceso</th>
-                                <th title="Puede habilitar y deshabilitar gestores">Super usuario</th>
+                                {me.is_superuser && <th title="Administra todas las siderúrgicas y sus gestores">Super usuario</th>}
                                 <th>Habilitado por</th>
                                 <th>Último ingreso</th>
                                 <th aria-label="Acciones" />
@@ -171,6 +191,7 @@ function GestoresAdminPanel(props) {
                                 const isMe = gestor.id === myId
                                 const busy = savingId === gestor.id
                                 const isConfirming = confirm?.id === gestor.id
+                                const editable = canManage(gestor) && !isMe && !busy
 
                                 return (
                                     <tr key={gestor.id} className={busy ? 'saving' : ''}>
@@ -182,28 +203,61 @@ function GestoresAdminPanel(props) {
                                         </td>
 
                                         <td>
+                                            {me.is_superuser ? (
+                                                <select
+                                                    className="gestor_select"
+                                                    value={gestor.steel_mill_id ?? ''}
+                                                    disabled={!editable}
+                                                    onChange={(e) => changeMill(gestor, e.target.value)}
+                                                    aria-label={`Siderúrgica: ${gestor.email}`}
+                                                >
+                                                    <option value="" disabled={!gestor.is_superuser}>— Ninguna —</option>
+                                                    {mills.map((mill) => (
+                                                        <option key={mill.id} value={mill.id}>{mill.name}</option>
+                                                    ))}
+                                                </select>
+                                            ) : (gestor.steel_mill_name ?? '—')}
+                                        </td>
+
+                                        <td>
+                                            {gestor.steel_mill_id === null ? '—' : (
+                                                <select
+                                                    className="gestor_select"
+                                                    value={gestor.mill_role}
+                                                    disabled={!editable}
+                                                    onChange={(e) => fetchToUpdateGestor(gestor, { mill_role: e.target.value })}
+                                                    aria-label={`Rol: ${gestor.email}`}
+                                                >
+                                                    {MILL_ROLES.map((role) => (
+                                                        <option key={role.key} value={role.key} title={role.description}>{role.label}</option>
+                                                    ))}
+                                                </select>
+                                            )}
+                                        </td>
+
+                                        <td>
                                             <span className={`gestor_status ${gestor.status}`}>{STATUS_LABELS[gestor.status] ?? gestor.status}</span>
                                         </td>
 
                                         <td>{accessLabel(gestor)}</td>
 
-                                        <td className="permission_cell">
+                                        {me.is_superuser && <td className="permission_cell">
                                             <input
                                                 type="checkbox"
                                                 checked={gestor.is_superuser}
                                                 disabled={isMe || busy}
                                                 onChange={(e) => fetchToUpdateGestor(gestor, { is_superuser: e.target.checked })}
                                                 aria-label={`Super usuario: ${gestor.email}`}
-                                                title={isMe ? 'No puedes cambiar tu propia cuenta' : 'Puede habilitar y deshabilitar gestores'}
+                                                title={isMe ? 'No puedes cambiar tu propia cuenta' : 'Administra todas las siderúrgicas y sus gestores'}
                                             />
-                                        </td>
+                                        </td>}
 
                                         <td>{gestor.enabled_by_email ?? '—'}</td>
 
                                         <td>{formatDate(gestor.last_login)}</td>
 
                                         <td className="actions_cell gestor_actions">
-                                            {isMe ? null : isConfirming ? (
+                                            {(isMe || !canManage(gestor)) ? null : isConfirming ? (
                                                 <span className="confirm_remove">
                                                     <button
                                                         type="button"

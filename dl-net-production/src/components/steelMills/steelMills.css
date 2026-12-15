@@ -1,0 +1,214 @@
+/* Steel mills, plants and stock. Base styles come from projectMembers.css
+   (members_panel, members_table, members_error...) and gestoresAdmin.css (gestor_status) */
+
+.members_header h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.secondary_button,
+.link_button {
+  padding: 5px 12px;
+  border: 1px solid #3b8fd6;
+  border-radius: 4px;
+  background: none;
+  color: #3b8fd6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.link_button {
+  border: none;
+  padding: 0;
+  font-size: 13px;
+}
+
+.secondary_button:hover {
+  background-color: rgba(59, 143, 214, 0.12);
+}
+
+/* ---------- Forms ---------- */
+
+.mill_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mill_form h3 {
+  margin: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.mill_form_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px 14px;
+}
+
+.mill_form_grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mill_form_grid label.wide {
+  grid-column: 1 / -1;
+}
+
+.mill_form_grid label.inline_check {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 12px;
+}
+
+.mill_form_grid input,
+.mill_form_grid select {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: #e6e6e6;
+  color: #333;
+  font: inherit;
+  font-size: 12px;
+}
+
+.mill_form_grid input:focus,
+.mill_form_grid select:focus {
+  outline: none;
+  border-color: #3b8fd6;
+}
+
+.mill_form_grid input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: #3b8fd6;
+}
+
+.mill_form_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mill_form_actions button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #ddd;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.mill_form_actions button.primary {
+  background-color: #4caf28;
+  color: white;
+  font-weight: bold;
+}
+
+.mill_form_actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Mill detail ---------- */
+
+.mill_info {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.mill_info dt {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.mill_info dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: white;
+}
+
+.plant_card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-left: 3px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.plant_card.inactive {
+  border-left-color: #888;
+  opacity: 0.75;
+}
+
+.plant_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.plant_header h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  color: white;
+}
+
+.plant_meta {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- Stock ---------- */
+
+.plant_stock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stock_table {
+  max-width: 420px;
+  background-color: white;
+}
+
+.stock_table input {
+  width: 110px;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 11px;
+  text-align: right;
+}
+
+.stock_table tfoot td {
+  border-top: 1px solid #ccc;
+}
+
+.plant_stock .hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
