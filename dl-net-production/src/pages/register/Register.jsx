@@ -9,7 +9,11 @@ import './register.css'
 
 // Spanish text for the errors of the register routes
 const REGISTER_ERRORS = {
-    'Email already exists': 'Ya existe una cuenta con ese email. Inicia sesión o usa otro email.'
+    'Email already exists': 'Ya existe una cuenta con ese email. Inicia sesión o usa otro email.',
+    // Gestores: only emails enabled by a super user
+    'Email not enabled': 'Este correo no está habilitado como gestor. Pide a un super usuario que lo habilite antes de registrarte.',
+    'Account disabled': 'Esta cuenta de gestor está deshabilitada. Contacta a un super usuario.',
+    'Name, email and password are required': 'Completa el nombre, el email y la contraseña.'
 }
 
 

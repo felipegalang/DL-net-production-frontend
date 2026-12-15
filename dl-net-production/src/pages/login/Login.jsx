@@ -11,7 +11,9 @@ import './login.css'
 // Spanish text for the errors of the login routes
 const LOGIN_ERRORS = {
     'Invalid credentials': 'Email o contraseña incorrectos.',
-    'User not registered': 'Este correo no está registrado como gestor.',
+    'User not registered': 'Este correo no está habilitado como gestor. Pide a un super usuario que lo habilite.',
+    'Account not activated': 'Tu correo está habilitado, pero aún no has creado tu cuenta. Regístrate en "Registrarme" (pestaña Gestores) o entra con Google.',
+    'Account disabled': 'Esta cuenta de gestor está deshabilitada. Contacta a un super usuario.',
     'Invalid Google token': 'Google no pudo validar tu cuenta. Intenta de nuevo.'
 }
 

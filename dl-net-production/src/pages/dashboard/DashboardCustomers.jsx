@@ -67,10 +67,11 @@ function DashboardCustomers(props) {
     }
 
 
+    // The backend takes the customer from the session token, not from the URL
     const fetchToGetAccounts = async () => {
 
         try {
-            const request = await fetch(`${BACKEND_URL}/customers/accounts/${loginData.id}`, {
+            const request = await apiFetch('/customers/me/accounts', {
                 method: 'GET'
             })
 
