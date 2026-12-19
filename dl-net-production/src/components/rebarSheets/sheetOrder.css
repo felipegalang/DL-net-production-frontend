@@ -1,0 +1,286 @@
+/* Order of a rebar sheet to a steel mill (SheetOrder, SendOrderForm).
+   Inside the white rebar sheet panel. Also used by the mill side (millOrders/). */
+
+.sheet_order,
+.send_order {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0 auto 30px;
+  padding: 14px 20px;
+  border: 2px solid #e0e0e0;
+  border-left: 5px solid #9e9e9e;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #333;
+  text-align: left;
+}
+
+.sheet_order.good { border-left-color: #4caf28; }
+.sheet_order.warn { border-left-color: #f0a030; }
+.sheet_order.bad { border-left-color: #e53935; }
+
+.send_order {
+  border-left-color: #3b8fd6;
+}
+
+.send_order h4 {
+  margin: 0;
+  font-size: 14px;
+  color: #1e4e6e;
+}
+
+.sheet_order .order_intro,
+.sheet_order .order_hint,
+.send_order p {
+  margin: 0;
+}
+
+.sheet_order .message,
+.send_order .message {
+  margin: 0;
+  text-align: left;
+}
+
+/* ---------- State ---------- */
+
+.order_status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.order_badge {
+  padding: 2px 10px;
+  border-radius: 10px;
+  background-color: #eee;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.order_badge.good { background-color: #c8e6c9; color: #1b5e20; }
+.order_badge.warn { background-color: #ffe0b2; color: #8a4b00; }
+.order_badge.bad { background-color: #ffcdd2; color: #8e0000; }
+
+.order_status_text {
+  color: #555;
+}
+
+.order_info {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+
+.order_info dt {
+  font-size: 10px;
+  color: #3b8fd6;
+}
+
+.order_info dd {
+  margin: 2px 0 0;
+  font-weight: bold;
+}
+
+.order_reason {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background-color: #ffebee;
+  color: #8e0000;
+}
+
+.order_hint {
+  color: #555;
+  font-style: italic;
+}
+
+/* ---------- Buttons ---------- */
+
+.order_buttons {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.order_buttons button,
+.order_city button {
+  min-width: 120px;
+  padding: 6px 16px;
+  border: none;
+  border-radius: 3px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.order_buttons button:disabled,
+.order_city button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.order_buttons .cancel { background-color: black; color: white; }
+.order_buttons .confirm,
+.order_city .primary { background-color: #4caf28; color: white; }
+.order_buttons .danger { background-color: #c62828; color: white; }
+.order_buttons .secondary { background-color: #1e4e6e; color: white; }
+
+.order_buttons .danger_outline {
+  border: 1px solid #c62828;
+  background: none;
+  color: #c62828;
+}
+
+.order_cancel label,
+.order_date,
+.order_field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: #555;
+}
+
+.order_cancel input,
+.order_date input,
+.order_city input,
+.order_field input,
+.order_field select,
+.order_field textarea {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 12px;
+  color: #333;
+}
+
+.order_date {
+  max-width: 220px;
+}
+
+/* ---------- Send form ---------- */
+
+.order_city {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.order_city p {
+  flex-basis: 100%;
+}
+
+.send_order form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.order_weights {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.order_weights table,
+.order_compare {
+  border-collapse: collapse;
+  font-size: 11px;
+  text-align: center;
+}
+
+.order_weights th,
+.order_compare th {
+  padding: 4px 12px;
+  background-color: #555;
+  color: white;
+}
+
+.order_weights td,
+.order_compare td {
+  padding: 4px 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.order_weights tfoot td,
+.order_compare tfoot td {
+  border-top: 1px solid #999;
+  font-weight: bold;
+}
+
+.order_weights .hint {
+  color: #555;
+}
+
+.mill_options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.mill_options legend {
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: #555;
+}
+
+.mill_option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mill_option.selected {
+  border-color: #3b8fd6;
+  background-color: #eef5fc;
+}
+
+.mill_option input {
+  margin-top: 2px;
+  accent-color: #3b8fd6;
+}
+
+.mill_option_body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.mill_option_name {
+  font-weight: bold;
+}
+
+.mill_option_meta {
+  font-weight: normal;
+  color: #777;
+}
+
+.mill_option_plant {
+  font-size: 11px;
+  color: #555;
+}
+
+.mill_option_plant .ok,
+.order_compare .ok { color: #2e7d32; font-weight: bold; }
+
+.mill_option_plant .missing,
+.order_compare .missing { color: #c62828; font-weight: bold; }
+
+.stock_warning {
+  font-size: 11px;
+  color: #8a4b00;
+}

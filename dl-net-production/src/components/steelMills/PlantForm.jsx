@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 import { translateMillError } from './millRoles';
+import CitySelect from '../cities/CitySelect';
+import CityMultiSelect from '../cities/CityMultiSelect';
 
 
 const TEXT_FIELDS = [
     { key: 'name', label: 'Nombre *' },
-    { key: 'city', label: 'Ciudad' },
     { key: 'address', label: 'Dirección' }
 ]
 
@@ -18,13 +19,13 @@ const NUMBER_FIELDS = [
 
 const toForm = (plant) => ({
     name: plant?.name ?? '',
-    city: plant?.city ?? '',
+    city_id: plant?.city_id ?? null,
     address: plant?.address ?? '',
     daily_capacity_kg: plant?.daily_capacity_kg ?? '',
     lead_time_days: plant?.lead_time_days ?? '',
     lat: plant?.lat ?? '',
     lng: plant?.lng ?? '',
-    coverage_cities: (plant?.coverage_cities ?? []).join(', '),
+    coverage_cities: plant?.coverage_cities ?? [],     // [{ id, name, department }]
     is_active: plant?.is_active ?? true
 })
 
@@ -53,10 +54,10 @@ function PlantForm(props) {
         setIsLoading(true)
         setError({ isError: false })
 
+        const { coverage_cities, ...fields } = form
         const formData = {
-            ...form,
-            // "Bogotá, Chía" -> ["Bogotá", "Chía"]
-            coverage_cities: form.coverage_cities.split(',').map((c) => c.trim()).filter(Boolean)
+            ...fields,
+            "coverage_city_ids": coverage_cities.map((city) => city.id)
         }
 
         try {
@@ -113,6 +114,16 @@ function PlantForm(props) {
                     </label>
                 ))}
 
+                <label>
+                    <span>Ciudad</span>
+                    <CitySelect
+                        value={form.city_id}
+                        onChange={(id) => setForm({ ...form, city_id: id })}
+                        placeholder="Sin ciudad"
+                        disabled={isLoading}
+                    />
+                </label>
+
                 {NUMBER_FIELDS.map((field) => (
                     <label key={field.key}>
                         <span>{field.label}</span>
@@ -127,16 +138,17 @@ function PlantForm(props) {
                     </label>
                 ))}
 
-                <label className="wide">
-                    <span>Ciudades a las que despacha (separadas por coma)</span>
-                    <input
-                        type="text"
-                        placeholder="Bogotá, Chía, Soacha"
+                <div className="wide mill_form_field">
+                    <span>Otras ciudades a las que despacha</span>
+                    <CityMultiSelect
                         value={form.coverage_cities}
-                        onChange={(e) => setForm({ ...form, coverage_cities: e.target.value })}
+                        onChange={(cities) => setForm({ ...form, coverage_cities: cities })}
                         disabled={isLoading}
                     />
-                </label>
+                    <p className="city_hint">
+                        La planta despacha a su propia ciudad y a estas. Los clientes solo pueden pedirle desde esas ciudades.
+                    </p>
+                </div>
 
                 {plant && (
                     <label className="inline_check">

@@ -4,6 +4,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import Topbar from '../../components/topbar/Topbar'
 import { CONNECTION_ERROR } from '../../api';
 
+import dlnetLogo from '../../assets/images/DLNetIcon.svg';
 import './register.css'
 
 
@@ -128,18 +129,17 @@ function Register(props) {
                             style={{ background: environment == 'users' && 'rgb(40 80 110)' }}
                         >
                             <div className="brand">
-                                <div className="logo" />
-                                <span><h1>FeedBanks</h1> </span>
+                                <img className="brand_logo" src={dlnetLogo} alt="DL-NET nimbus" />
                             </div>
 
                             <p className="description">
-                                Crea tu cuenta y accede a una
+                                Crea tu cuenta y gestiona
                                 <br />
-                                Gestión bancaria segura y eficiente.
+                                las cartillas de acero de tus proyectos.
                             </p>
 
                             {/* <button className="cta">Get Started</button> */}
-                            <span className="copyright">© 2025 Company</span>
+                            <span className="copyright">© 2026 DL-NET</span>
                         </div>
                     </div>
 
@@ -157,7 +157,7 @@ function Register(props) {
 
                             <h1>Register</h1>
                             <p className="subtitle">
-                                Acceso inteligente a tu información bancaria.
+                                Comparte tus proyectos y pide el acero de refuerzo a las siderúrgicas.
                             </p>
 
                             {isRegistered ? (

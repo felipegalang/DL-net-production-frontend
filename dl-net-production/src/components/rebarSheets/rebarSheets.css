@@ -124,7 +124,7 @@
 
 .rebarsheet_row .summary {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(10, minmax(0, 1fr));
   gap: 6px;
   width: 100%;
   padding: 10px 12px;
@@ -222,52 +222,52 @@
   grid-column: span 3;
 }
 
-.rebarsheet_row .lines {
+:is(.rebarsheet_row, .sheet_paper) .lines {
   width: 100%;
   border-collapse: collapse;
   font-size: 10px;
   text-align: center;
 }
 
-.rebarsheet_row .lines th {
+:is(.rebarsheet_row, .sheet_paper) .lines th {
   padding: 6px;
   background-color: #555;
   color: white;
   font-weight: bold;
 }
 
-.rebarsheet_row .lines td {
+:is(.rebarsheet_row, .sheet_paper) .lines td {
   padding: 8px 6px;
   color: #333;
 }
 
-.rebarsheet_row .lines tbody tr:nth-child(even) {
+:is(.rebarsheet_row, .sheet_paper) .lines tbody tr:nth-child(even) {
   background-color: #e8e8e8;
 }
 
-.rebarsheet_row .lines td.dimensions {
+:is(.rebarsheet_row, .sheet_paper) .lines td.dimensions {
   line-height: 1.3;
 }
 
-.rebarsheet_row .lines td.done {
+:is(.rebarsheet_row, .sheet_paper) .lines td.done {
   background-color: #c8e6c9;
 }
 
-.rebarsheet_row .lines td.pending {
+:is(.rebarsheet_row, .sheet_paper) .lines td.pending {
   background-color: #ecd5c0;
 }
 
 /* ---------- Reception ---------- */
 
 /* Quantity columns (total, received, remaining, to receive) share one width */
-.rebarsheet_row .lines .qty {
+:is(.rebarsheet_row, .sheet_paper) .lines .qty {
   width: 150px;
   min-width: 150px;
   max-width: 150px;
   box-sizing: border-box;
 }
 
-.rebarsheet_row .lines th.to_receive_header {
+:is(.rebarsheet_row, .sheet_paper) .lines th.to_receive_header {
   outline: 2px solid white;
   outline-offset: -4px;
   border-radius: 6px;
@@ -275,12 +275,12 @@
 
 /* The input fills the whole cell: no cell padding, and height: 1px on the
    cell lets the input's height: 100% follow the row height */
-.rebarsheet_row .lines td.to_receive {
+:is(.rebarsheet_row, .sheet_paper) .lines td.to_receive {
   height: 1px;
   padding: 0;
 }
 
-.rebarsheet_row .lines td.to_receive input {
+:is(.rebarsheet_row, .sheet_paper) .lines td.to_receive input {
   display: block;
   width: 100%;
   height: 100%;
@@ -297,12 +297,12 @@
   text-align: center;
 }
 
-.rebarsheet_row .lines td.to_receive input:focus {
+:is(.rebarsheet_row, .sheet_paper) .lines td.to_receive input:focus {
   outline: none;
   border-color: #3b8fd6;
 }
 
-.rebarsheet_row .lines td.to_receive input.invalid {
+:is(.rebarsheet_row, .sheet_paper) .lines td.to_receive input.invalid {
   border-color: #e53935;
   color: #e53935;
 }
@@ -349,60 +349,63 @@
 
 /* ---------- Movement history ---------- */
 
-.rebarsheet_row .movement_history {
+:is(.rebarsheet_row, .sheet_paper) .movement_history {
   margin-top: 30px;
   padding-top: 16px;
   border-top: 1px solid #ddd;
 }
 
-.rebarsheet_row .movement_history h4 {
+:is(.rebarsheet_row, .sheet_paper) .movement_history h4 {
   margin: 0 0 10px;
   font-size: 13px;
   color: #1e4e6e;
 }
 
-.rebarsheet_row .movement_history .history_note {
+:is(.rebarsheet_row, .sheet_paper) .movement_history .history_note {
   margin: 0 0 10px;
   font-size: 11px;
   font-style: italic;
   color: #777;
 }
 
-.rebarsheet_row .movements {
+:is(.rebarsheet_row, .sheet_paper) .movements {
   width: 100%;
   border-collapse: collapse;
   font-size: 11px;
   text-align: left;
 }
 
-.rebarsheet_row .movements th {
+:is(.rebarsheet_row, .sheet_paper) .movements th {
   padding: 6px 8px;
   background-color: #555;
   color: white;
 }
 
-.rebarsheet_row .movements td {
+:is(.rebarsheet_row, .sheet_paper) .movements td {
   padding: 6px 8px;
   color: #333;
 }
 
-.rebarsheet_row .movements tbody tr:nth-child(even) {
+:is(.rebarsheet_row, .sheet_paper) .movements tbody tr:nth-child(even) {
   background-color: #f0f0f0;
 }
 
-.rebarsheet_row .movements tr.returned td {
+:is(.rebarsheet_row, .sheet_paper) .movements tr.returned td {
   color: #999;
 }
 
-.rebarsheet_row .movements td.type {
+:is(.rebarsheet_row, .sheet_paper) .movements td.type {
   font-weight: bold;
 }
 
-.rebarsheet_row .movements td.type.received { color: #2e7d32; }
-.rebarsheet_row .movements td.type.reverted { color: #c62828; }
-.rebarsheet_row .movements tr.returned td.type { color: #999; }
+:is(.rebarsheet_row, .sheet_paper) .movements td.type.received { color: #2e7d32; }
+:is(.rebarsheet_row, .sheet_paper) .movements td.type.reverted { color: #c62828; }
+:is(.rebarsheet_row, .sheet_paper) .movements td.type:is(.accepted, .in_production, .ready) { color: #2e7d32; }
+:is(.rebarsheet_row, .sheet_paper) .movements td.type:is(.rejected, .cancelled) { color: #c62828; }
+:is(.rebarsheet_row, .sheet_paper) .movements td.type:is(.sent, .order_updated) { color: #1e4e6e; }
+:is(.rebarsheet_row, .sheet_paper) .movements tr.returned td.type { color: #999; }
 
-.rebarsheet_row .movements .tag {
+:is(.rebarsheet_row, .sheet_paper) .movements .tag {
   margin-left: 6px;
   padding: 1px 6px;
   border-radius: 8px;
@@ -412,12 +415,12 @@
   color: #777;
 }
 
-.rebarsheet_row .movements .history_actions {
+:is(.rebarsheet_row, .sheet_paper) .movements .history_actions {
   width: 150px;
   text-align: right;
 }
 
-.rebarsheet_row .movements button {
+:is(.rebarsheet_row, .sheet_paper) .movements button {
   padding: 3px 10px;
   border: none;
   border-radius: 3px;
@@ -426,23 +429,23 @@
   cursor: pointer;
 }
 
-.rebarsheet_row .movements button.revert {
+:is(.rebarsheet_row, .sheet_paper) .movements button.revert {
   background-color: #fbe9e7;
   color: #c62828;
   font-weight: bold;
 }
 
-.rebarsheet_row .movements button.danger {
+:is(.rebarsheet_row, .sheet_paper) .movements button.danger {
   background-color: #c62828;
   color: white;
 }
 
-.rebarsheet_row .movements button:disabled {
+:is(.rebarsheet_row, .sheet_paper) .movements button:disabled {
   opacity: 0.6;
   cursor: default;
 }
 
-.rebarsheet_row .movements .confirm_revert {
+:is(.rebarsheet_row, .sheet_paper) .movements .confirm_revert {
   display: inline-flex;
   gap: 4px;
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 import { can } from '../../permissions';
 import { APPROVAL_LABELS, RECEPTION_LABELS, formatDate } from './rebarSheetFormat';
+import { millStatusLabel } from '../millOrders/millOrderFormat';
 import RebarSheetDetail from './RebarSheetDetail';
 
 
@@ -12,6 +13,8 @@ function RebarSheetRow(props) {
     //From props
     const sheet = props.sheet               // rebar sheet without its JSON fields (list)
     const permissions = props.permissions   // permissions of the logged-in user in the project
+    const project = props.project
+    // props.onUpdated(sheet), props.onProjectChange(project)
 
     const [detail, setDetail] = useState()  // full rebar sheet, with its JSON fields
 
@@ -64,6 +67,7 @@ function RebarSheetRow(props) {
 
     const approval = APPROVAL_LABELS[sheet.approval_status] ?? { text: sheet.approval_status, tone: '' }
     const reception = RECEPTION_LABELS[sheet.reception_status] ?? { text: sheet.reception_status, tone: '' }
+    const order = millStatusLabel(sheet.mill_status)
 
     const summary = [
         { label: 'Estado de aprobado', value: approval.text, tone: approval.tone },
@@ -74,7 +78,8 @@ function RebarSheetRow(props) {
         { label: 'Pedida por', value: sheet.requested_by },
         { label: 'Cabecera 1', value: sheet.header_1 },
         { label: 'Cabecera 2', value: sheet.header_2 },
-        { label: 'Siderúrgica', value: sheet.steel_mill }
+        { label: 'Siderúrgica', value: sheet.steel_mill_name ?? sheet.steel_mill },
+        { label: 'Pedido', value: order.text, tone: order.tone }
     ]
 
 
@@ -104,6 +109,9 @@ function RebarSheetRow(props) {
                             sheet={detail}
                             canReceive={can(permissions, 'request_sheets')}
                             canRevert={can(permissions, 'revert_movements')}
+                            project={project}
+                            canEditProject={can(permissions, 'admin')}
+                            onProjectChange={(newProject) => props.onProjectChange(newProject)}
                             onChanged={(updated) => {
                                 // Reception or return saved: show it (the history reloads with the new version)
                                 setDetail(updated)

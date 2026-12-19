@@ -1,16 +1,18 @@
 import React, { useEffect, useState } from 'react'
 import { apiFetch, CONNECTION_ERROR } from '../../api';
-import { MOVEMENT_LABELS, formatDate, formatItems, formatTime } from './rebarSheetFormat';
+import { MOVEMENT_LABELS, formatDate, formatMovementDetail, formatTime } from './rebarSheetFormat';
 
 
 // Movement history of a rebar sheet (newest first). Receptions not yet
 // returned can be returned by users with the revert_movements permission.
-// Used inside the rebar sheet panel (RebarSheetDetail).
+// Used inside the rebar sheet panel (RebarSheetDetail) and, read only, in the
+// order panel of the steel mill (MillOrderDetail, basePath '/mill-orders').
 function MovementHistory(props) {
 
     //From props
     const sheet = props.sheet           // full rebar sheet: its version changes after each movement
     const canRevert = props.canRevert   // permission revert_movements
+    const basePath = props.basePath ?? '/rebar-sheets'   // where the history is read from
 
     const [movements, setMovements] = useState([])
 
@@ -29,7 +31,7 @@ function MovementHistory(props) {
         setIsLoading(true)
 
         try {
-            const request = await apiFetch(`/rebar-sheets/${sheet.id}/movements`, {
+            const request = await apiFetch(`${basePath}/${sheet.id}/movements`, {
                 method: 'GET'
             })
 
@@ -147,7 +149,7 @@ function MovementHistory(props) {
                                         {returned && <span className="tag">Devuelta</span>}
                                     </td>
                                     <td>{movement.performed_by_email ?? '-'}</td>
-                                    <td>{formatItems(movement.items) || '-'}</td>
+                                    <td>{formatMovementDetail(movement) || '-'}</td>
                                     {canRevert && (
                                         <td className="history_actions">
                                             {revertible && (confirmId === movement.id ? (

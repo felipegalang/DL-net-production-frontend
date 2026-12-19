@@ -1,9 +1,10 @@
 import React, { useState } from 'react'
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 import { translateMillError } from './millRoles';
+import CitySelect from '../cities/CitySelect';
 
 
-const EMPTY_MILL = { name: '', legal_name: '', tax_id: '', email: '', phone: '', address: '', city: '' }
+const EMPTY_MILL = { name: '', legal_name: '', tax_id: '', email: '', phone: '', address: '', city_id: null }
 
 const FIELDS = [
     { key: 'name', label: 'Nombre comercial *' },
@@ -11,7 +12,6 @@ const FIELDS = [
     { key: 'tax_id', label: 'NIT' },
     { key: 'email', label: 'Email de contacto', type: 'email' },
     { key: 'phone', label: 'Teléfono' },
-    { key: 'city', label: 'Ciudad' },
     { key: 'address', label: 'Dirección' }
 ]
 
@@ -26,7 +26,7 @@ function SteelMillForm(props) {
     // props.onCancel()
 
     const [form, setForm] = useState(() => mill
-        ? { ...Object.fromEntries(Object.keys(EMPTY_MILL).map((k) => [k, mill[k] ?? ''])), status: mill.status }
+        ? { ...Object.fromEntries(Object.keys(EMPTY_MILL).map((k) => [k, mill[k] ?? EMPTY_MILL[k]])), status: mill.status }
         : EMPTY_MILL)
 
     //To show Components
@@ -98,6 +98,16 @@ function SteelMillForm(props) {
                         />
                     </label>
                 ))}
+
+                <label>
+                    <span>Ciudad</span>
+                    <CitySelect
+                        value={form.city_id}
+                        onChange={(id) => setForm({ ...form, city_id: id })}
+                        placeholder="Sin ciudad"
+                        disabled={isLoading}
+                    />
+                </label>
 
                 {mill && canSetStatus && (
                     <label>

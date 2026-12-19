@@ -4,6 +4,7 @@ import { canInMill, translateMillError } from './millRoles';
 import SteelMillForm from './SteelMillForm';
 import PlantForm from './PlantForm';
 import PlantStock from './PlantStock';
+import PlantCoverage from './PlantCoverage';
 import '../projectMembers/projectMembers.css';
 import '../gestoresAdmin/gestoresAdmin.css';
 import './steelMills.css';
@@ -218,9 +219,6 @@ function SteelMillDetail(props) {
                                     {plant.daily_capacity_kg !== null && ` · Capacidad ${formatKg(plant.daily_capacity_kg)} kg/día`}
                                     {plant.lead_time_days !== null && ` · Entrega en ${plant.lead_time_days} día(s)`}
                                 </p>
-                                <p className="plant_meta">
-                                    Despacha a: {plant.coverage_cities.length > 0 ? plant.coverage_cities.join(', ') : 'sin ciudades definidas'}
-                                </p>
                             </div>
                             {canEdit && (
                                 <button type="button" className="secondary_button" onClick={() => setEditingPlantId(plant.id)}>
@@ -228,6 +226,14 @@ function SteelMillDetail(props) {
                                 </button>
                             )}
                         </div>
+                    )}
+
+                    {editingPlantId !== plant.id && (
+                        <PlantCoverage
+                            plant={plant}
+                            canEdit={canEdit}
+                            onSaved={(newPlant) => updatePlant(newPlant)}
+                        />
                     )}
 
                     <PlantStock

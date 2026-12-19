@@ -1,0 +1,126 @@
+/* Orders inbox of a steel mill. Base styles come from projectMembers.css,
+   gestoresAdmin.css, steelMills.css, rebarSheets.css (lines, movements) and
+   sheetOrder.css (order state, buttons, fields). */
+
+.order_filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.members_table .open_order {
+  border-color: #1e4e6e;
+  color: #1e4e6e;
+}
+
+/* White sheet that holds the order (like the open rebar sheet of the customer) */
+.sheet_paper {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 30px 30px;
+  background-color: white;
+  font-size: 12px;
+  color: #333;
+}
+
+.sheet_paper .sheet_order {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.sheet_paper .paper_title {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #1e4e6e;
+}
+
+.sheet_paper .message {
+  margin: 0;
+  font-size: 12px;
+  color: #555;
+}
+
+.sheet_paper .message.error {
+  color: #c62828;
+}
+
+.order_actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.order_plan_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: #f4f7fa;
+}
+
+.order_plan_form h4 {
+  margin: 0;
+  font-size: 13px;
+  color: #1e4e6e;
+}
+
+.order_plan_fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 10px 14px;
+}
+
+.order_plan_form textarea {
+  resize: vertical;
+}
+
+.order_compare_wrapper {
+  overflow-x: auto;
+}
+
+.order_compare_wrapper .hint {
+  margin: 6px 0 0;
+  font-size: 11px;
+  color: #777;
+}
+
+.order_compare td.ok {
+  background-color: #e8f5e9;
+}
+
+.order_compare td.missing {
+  background-color: #ffebee;
+}
+
+/* Tabs of the gestor dashboard */
+.dashboard_tabs {
+  display: flex;
+  align-self: center;
+  gap: 4px;
+  margin: 0 auto 20px;
+  padding: 3px;
+  width: fit-content;
+  border-radius: 8px;
+  background-color: rgba(30, 60, 80, 0.1);
+  font-family: "Open Sans";
+}
+
+.dashboard_tabs button {
+  padding: 6px 18px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: #1e4e6e;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.dashboard_tabs button.active {
+  background-color: #1e4e6e;
+  color: white;
+}

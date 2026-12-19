@@ -1,0 +1,147 @@
+/* City selectors and the cities panel */
+
+.city_select_error {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: #ff8a80;
+}
+
+.city_multi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.city_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city_chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px 2px 10px;
+  border-radius: 12px;
+  background-color: #3b8fd6;
+  color: white;
+  font-size: 11px;
+}
+
+.city_chips button {
+  padding: 0 5px;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: white;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.city_chips button:hover {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.city_hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cities_panel .cities_search {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 14px;
+  font-size: 12px;
+}
+
+.cities_panel tr.inactive td {
+  color: #999;
+}
+
+.cities_panel td input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+/* Field of a mill_form that is not a <label> (it holds several controls) */
+.mill_form_grid .mill_form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.mill_form_grid .mill_form_field.wide {
+  grid-column: 1 / -1;
+}
+
+.mill_form_grid .mill_form_field select {
+  max-width: 320px;
+}
+
+/* Cities a plant supplies (PlantCoverage, inside a plant card) */
+.plant_coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plant_coverage_header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.plant_coverage_header h4 {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.plant_coverage_form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.plant_coverage_form label,
+.plant_coverage_form .mill_form_field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 320px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.plant_coverage_form select {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background-color: #e6e6e6;
+  color: #333;
+  font-size: 12px;
+}
+
+.city_chips.static li {
+  padding-right: 10px;
+}
+
+.plant_coverage .members_notice {
+  margin: 0;
+}

@@ -1,17 +1,20 @@
 import React, { useState } from 'react'
 import { apiFetch, CONNECTION_ERROR } from '../../api';
+import CitySelect from '../cities/CitySelect';
 import '../projectCard/projectCard.css';
 import './newProjectCard.css';
 
 
 // Card that works as a button to create a new project.
 // Click -> shows a small form inside the card -> POST /projects.
+// The city of the site defines which steel mills can receive its rebar sheets.
 function NewProjectCard(props) {
 
     //From props
     // props.onCreated(project)  (optional) receives the created project
 
     const [name, setName] = useState('')
+    const [cityId, setCityId] = useState(null)
 
     //To show Components
     const [isEditing, setIsEditing] = useState(false)
@@ -29,7 +32,8 @@ function NewProjectCard(props) {
         setError({ isError: false })
 
         const formData = {
-            "name": name.trim()
+            "name": name.trim(),
+            ...(cityId !== null ? { "city_id": cityId } : {})
         }
 
         try {
@@ -62,6 +66,7 @@ function NewProjectCard(props) {
     const resetForm = () => {
         setIsEditing(false)
         setName('')
+        setCityId(null)
         setError({ isError: false })
     }
 
@@ -104,6 +109,14 @@ function NewProjectCard(props) {
                 disabled={isLoading}
                 maxLength={255}
                 autoFocus
+            />
+
+            <CitySelect
+                value={cityId}
+                onChange={(id) => setCityId(id)}
+                placeholder="Ciudad de la obra (opcional)"
+                disabled={isLoading}
+                ariaLabel="Ciudad de la obra"
             />
 
             {error.isError && <span className="error">{error.message}</span>}

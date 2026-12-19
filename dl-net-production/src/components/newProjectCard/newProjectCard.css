@@ -47,7 +47,8 @@
   cursor: default;
 }
 
-.newprojectcard_container input {
+.newprojectcard_container input,
+.newprojectcard_container select {
   width: 100%;
   box-sizing: border-box;
   padding: 8px;
@@ -58,7 +59,8 @@
   font-size: 12px;
 }
 
-.newprojectcard_container input:focus {
+.newprojectcard_container input:focus,
+.newprojectcard_container select:focus {
   outline: none;
   border-color: #3b8fd6;
 }
@@ -98,5 +100,10 @@
 
 .newprojectcard_container .actions .create {
   background-color: #3b8fd6;
+  color: white;
+}
+
+.newprojectcard_container select option {
+  background-color: #3a3a3a;
   color: white;
 }

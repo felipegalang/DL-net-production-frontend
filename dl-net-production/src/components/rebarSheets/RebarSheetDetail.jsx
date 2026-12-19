@@ -5,16 +5,20 @@ import { FIGURES_BY_CODE } from '../rebarSheetEditor/figures';
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 import { formatDate, formatTime, parseCount } from './rebarSheetFormat';
 import MovementHistory from './MovementHistory';
+import SheetOrder from './SheetOrder';
 
 
-// Rebar sheet panel: delivery data, reinforcement lines with their reception
-// ("Elementos a recibir") and the movement history.
+// Rebar sheet panel: order to a steel mill, delivery data, reinforcement lines
+// with their reception ("Elementos a recibir") and the movement history.
 function RebarSheetDetail(props) {
 
     //From props
     const sheet = props.sheet               // full rebar sheet
     const canReceive = props.canReceive     // permission request_sheets
     const canRevert = props.canRevert       // permission revert_movements
+    const project = props.project           // project of the rebar sheet
+    const canEditProject = props.canEditProject   // permission admin (project city)
+    // props.onChanged(sheet), props.onReload(), props.onProjectChange(project)
 
     // reinforcements: { lines: [{ id, diameter, dimensions: [{ label, value }], length, weight, figure, quantity, notes }] }
     // reinforcements_status: { [lineId]: { received } }
@@ -98,6 +102,16 @@ function RebarSheetDetail(props) {
 
     return (
         <>
+            <SheetOrder
+                sheet={sheet}
+                project={project}
+                canRequest={canReceive}
+                canEditProject={canEditProject}
+                onChanged={props.onChanged}
+                onReload={props.onReload}
+                onProjectChange={props.onProjectChange}
+            />
+
             <div className="delivery">
                 <img src={logo} alt="DL-NET" className="delivery_logo" />
 

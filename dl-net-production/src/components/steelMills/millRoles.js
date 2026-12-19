@@ -1,11 +1,12 @@
 import rebarLibrary from '../../library/rebarLibrary.json';
+import { translateCityError } from '../cities/citiesCache';
 
 
 // Roles of a gestor in its steel mill. Keep in sync with the backend (auth.js -> MILL_ROLES).
 export const MILL_ROLES = [
-    { key: 'mill_admin', label: 'Administrador', description: 'Datos de la siderúrgica, plantas, disponibilidad y gestores' },
-    { key: 'production', label: 'Producción', description: 'Actualiza la disponibilidad' },
-    { key: 'dispatcher', label: 'Despachos', description: 'Actualiza la disponibilidad' },
+    { key: 'mill_admin', label: 'Administrador', description: 'Datos de la siderúrgica, plantas, disponibilidad, pedidos y gestores' },
+    { key: 'production', label: 'Producción', description: 'Actualiza la disponibilidad y gestiona los pedidos' },
+    { key: 'dispatcher', label: 'Despachos', description: 'Actualiza la disponibilidad y consulta los pedidos' },
     { key: 'viewer', label: 'Consulta', description: 'Solo consulta' }
 ]
 
@@ -17,6 +18,7 @@ export const DIAMETERS = rebarLibrary.bars.map((bar) => ({ code: bar.code, inch:
 
 // Mirrors the backend (auth.js -> canInMill): here it only decides what is enabled.
 //   'view' any gestor of the mill, 'stock' admin/production/dispatcher, 'edit' admin
+//   (orders: millOrderFormat.js -> canHandleOrders)
 export const canInMill = (me, millId, level) => {
     if (!me) return false
     if (me.is_superuser) return true
@@ -46,6 +48,7 @@ const MILL_ERRORS = {
 
 export const translateMillError = (message) => {
     if (MILL_ERRORS[message]) return MILL_ERRORS[message]
+    if (translateCityError(message)) return translateCityError(message)
     if (message?.startsWith('Unknown diameter')) return 'Hay un diámetro que no existe en la librería de refuerzos.'
     if (message?.includes('kg must be a number')) return `${message.split(':')[0]}: los kg deben ser un número mayor o igual a 0.`
     return 'No fue posible completar la acción. Intenta de nuevo.'

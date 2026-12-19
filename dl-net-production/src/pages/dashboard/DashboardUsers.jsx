@@ -3,14 +3,18 @@ import { connect } from 'react-redux'
 import GestoresAdminPanel from '../../components/gestoresAdmin/GestoresAdminPanel';
 import SteelMillsPanel from '../../components/steelMills/SteelMillsPanel';
 import SteelMillDetail from '../../components/steelMills/SteelMillDetail';
+import MillOrdersPanel from '../../components/millOrders/MillOrdersPanel';
+import CitiesPanel from '../../components/cities/CitiesPanel';
+import '../../components/millOrders/millOrders.css';
 import { millRoleLabel } from '../../components/steelMills/millRoles';
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 
 
 // Dashboard of a gestor. Reads the gestor from GET /users/me on every load,
-// so a change of mill or role applies without logging out.
-//   super user              steel mills (all) + gestores (all)
-//   gestor of a mill        its mill, plants and stock (+ its gestores if mill_admin)
+// so a change of mill or role applies without logging out. Tabs:
+//   super user              orders (all mills), steel mills, gestores, cities
+//   gestor of a mill        orders of its mill, its mill (plants and stock),
+//                           gestores of its mill (mill_admin only)
 //   gestor without a mill   waits for a super user to assign one
 function DashboardUsers(props) {
 
@@ -18,6 +22,7 @@ function DashboardUsers(props) {
     const [mills, setMills] = useState([])      // super user only
 
     //To show Components
+    const [tab, setTab] = useState('orders')    // 'orders' | 'mills' | 'gestores'
     const [isLoading, setIsLoading] = useState(false)
 
     const [error, setError] = useState({
@@ -96,6 +101,15 @@ function DashboardUsers(props) {
     }, [me?.is_superuser])
 
 
+    const hasMill = me !== null && (me.is_superuser || me.steel_mill_id !== null)
+    const tabs = !hasMill ? [] : [
+        { key: 'orders', label: 'Pedidos' },
+        { key: 'mills', label: me.is_superuser ? 'Siderúrgicas' : 'Siderúrgica' },
+        ...(me.is_superuser || me.mill_role === 'mill_admin' ? [{ key: 'gestores', label: 'Gestores' }] : []),
+        ...(me.is_superuser ? [{ key: 'cities', label: 'Ciudades' }] : [])
+    ]
+
+
     return (
         <>
             <div className="navbar">
@@ -115,24 +129,40 @@ function DashboardUsers(props) {
 
                 {isLoading && <p className="message">Cargando...</p>}
 
-                {me && me.is_superuser && (
-                    <>
-                        <SteelMillsPanel
-                            mills={mills}
-                            me={me}
-                            onMillSaved={(mill) => saveMill(mill)}
-                            onReload={() => fetchToGetMills()}
-                        />
-                        <GestoresAdminPanel me={me} mills={mills} />
-                    </>
+                {tabs.length > 0 && (
+                    <div className="dashboard_tabs" role="tablist">
+                        {tabs.map((t) => (
+                            <button
+                                key={t.key}
+                                type="button"
+                                role="tab"
+                                aria-selected={tab === t.key}
+                                className={tab === t.key ? 'active' : ''}
+                                onClick={() => setTab(t.key)}
+                            >
+                                {t.label}
+                            </button>
+                        ))}
+                    </div>
                 )}
 
-                {me && !me.is_superuser && me.steel_mill_id !== null && (
-                    <>
-                        <SteelMillDetail millId={me.steel_mill_id} me={me} />
-                        {me.mill_role === 'mill_admin' && <GestoresAdminPanel me={me} />}
-                    </>
+                {hasMill && tab === 'orders' && <MillOrdersPanel me={me} mills={mills} />}
+
+                {me && me.is_superuser && tab === 'mills' && (
+                    <SteelMillsPanel
+                        mills={mills}
+                        me={me}
+                        onMillSaved={(mill) => saveMill(mill)}
+                        onReload={() => fetchToGetMills()}
+                    />
                 )}
+                {me && me.is_superuser && tab === 'gestores' && <GestoresAdminPanel me={me} mills={mills} />}
+                {me && me.is_superuser && tab === 'cities' && <CitiesPanel />}
+
+                {me && !me.is_superuser && me.steel_mill_id !== null && tab === 'mills' && (
+                    <SteelMillDetail millId={me.steel_mill_id} me={me} />
+                )}
+                {me && !me.is_superuser && me.mill_role === 'mill_admin' && tab === 'gestores' && <GestoresAdminPanel me={me} />}
 
                 {me && !me.is_superuser && me.steel_mill_id === null && (
                     <p className="message">

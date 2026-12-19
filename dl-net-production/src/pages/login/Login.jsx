@@ -5,6 +5,7 @@ import { GoogleLogin } from '@react-oauth/google';
 import Topbar from '../../components/topbar/Topbar'
 import { CONNECTION_ERROR } from '../../api';
 
+import dlnetLogo from '../../assets/images/DLNetIcon.svg';
 import './login.css'
 
 
@@ -163,16 +164,15 @@ function Login(props) {
                             style={{ background: environment == 'users' && 'rgb(40 80 110)' }}
                         >
                             <div className="brand">
-                                <div className="logo" />
-                                <span><h1>FeedBanks</h1> </span>
+                                <img className="brand_logo" src={dlnetLogo} alt="DL-NET nimbus" />
                             </div>
 
                             <p className="description">
-                                Gestión bancaria segura y eficiente.
+                                Cartillas de acero de refuerzo y pedidos a siderúrgicas en un solo lugar.
                             </p>
 
                             {/* <button className="cta">Get Started</button> */}
-                            <span className="copyright">© 2025 Company</span>
+                            <span className="copyright">© 2026 DL-NET</span>
                         </div>
                     </div>
 
@@ -190,7 +190,7 @@ function Login(props) {
 
                             <h1>Login</h1>
                             <p className="subtitle">
-                                Acceso inteligente a tu información bancaria.
+                                Accede a tus proyectos, cartillas y pedidos de acero.
                             </p>
 
                             <form className="login_form" onSubmit={handleSubmit}>

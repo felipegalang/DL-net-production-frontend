@@ -149,3 +149,9 @@
     transform: scale(1.05);
     transition: ease-in-out 0.13s;
 }
+
+/* DL-NET logo */
+.register_wrapper .left_panel .brand_logo {
+  display: block;
+  width: 190px;
+}

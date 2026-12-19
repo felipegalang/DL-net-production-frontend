@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { connect } from 'react-redux';
 import { NavLink, useNavigate } from 'react-router-dom';
+import dlnetLogo from '../../assets/images/DLNetIcon.svg';
 import './topbar.css';
 
 
@@ -43,7 +44,7 @@ function Topbar() {
 
             <div className="center">
                 <NavLink to="/" className="nav-item">
-                    FeedBanks
+                    <img className="topbar_logo" src={dlnetLogo} alt="DL-NET nimbus" />
                 </NavLink>
             </div>
 

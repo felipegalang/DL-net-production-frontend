@@ -61,3 +61,10 @@
   gap: 20px;
   padding-right: 40px;
 }
+
+/* DL-NET logo in place of the old text brand */
+.topbar_container .center .topbar_logo {
+  display: block;
+  height: 44px;
+  width: auto;
+}

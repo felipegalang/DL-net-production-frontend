@@ -156,3 +156,9 @@
   align-items: center;
   margin-top: 15px;
 }
+
+/* DL-NET logo */
+.login_wrapper .left_panel .brand_logo {
+  display: block;
+  width: 190px;
+}

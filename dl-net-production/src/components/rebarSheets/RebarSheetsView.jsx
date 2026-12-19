@@ -2,13 +2,15 @@ import React, { useEffect, useState } from 'react'
 import RebarSheetRow from './RebarSheetRow';
 import RebarSheetEditor from '../rebarSheetEditor/RebarSheetEditor';
 import ProjectMembersPanel from '../projectMembers/ProjectMembersPanel';
+import ProjectSettingsPanel from '../projectSettings/ProjectSettingsPanel';
 import { apiFetch, CONNECTION_ERROR } from '../../api';
 import { can } from '../../permissions';
 import './rebarSheets.css';
 
 
-// Project dashboard: title and two tabs
+// Project dashboard: title and tabs
 //   Cartillas  search and one expandable row per rebar sheet (+ create)
+//   Proyecto   data of the project (editable by an administrator)
 //   Usuarios   members and permissions (only with manage_users or manage_permissions)
 // What is shown depends on project.permissions (the logged-in user's permissions).
 function RebarSheetsView(props) {
@@ -28,7 +30,7 @@ function RebarSheetsView(props) {
     const [search, setSearch] = useState('')
 
     //To show Components
-    const [tab, setTab] = useState('sheets')            // 'sheets' | 'members'
+    const [tab, setTab] = useState('sheets')            // 'sheets' | 'project' | 'members'
     const [isCreating, setIsCreating] = useState(false)  // rebar sheet editor open
     const [isLoading, setIsLoading] = useState(false)
 
@@ -103,26 +105,24 @@ function RebarSheetsView(props) {
                     </button>
                 )}
 
-                {canSeeMembers && !isCreating && (
+                {!isCreating && (
                     <div className="project_tabs" role="tablist">
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={tab === 'sheets'}
-                            className={tab === 'sheets' ? 'active' : ''}
-                            onClick={() => setTab('sheets')}
-                        >
-                            Cartillas
-                        </button>
-                        <button
-                            type="button"
-                            role="tab"
-                            aria-selected={tab === 'members'}
-                            className={tab === 'members' ? 'active' : ''}
-                            onClick={() => setTab('members')}
-                        >
-                            Usuarios
-                        </button>
+                        {[
+                            { key: 'sheets', label: 'Cartillas' },
+                            { key: 'project', label: 'Proyecto' },
+                            ...(canSeeMembers ? [{ key: 'members', label: 'Usuarios' }] : [])
+                        ].map((t) => (
+                            <button
+                                key={t.key}
+                                type="button"
+                                role="tab"
+                                aria-selected={tab === t.key}
+                                className={tab === t.key ? 'active' : ''}
+                                onClick={() => setTab(t.key)}
+                            >
+                                {t.label}
+                            </button>
+                        ))}
                     </div>
                 )}
 
@@ -134,6 +134,14 @@ function RebarSheetsView(props) {
                     onChange={(e) => setSearch(e.target.value)}
                 />}
             </div>
+
+            {tab === 'project' && (
+                <ProjectSettingsPanel
+                    project={project}
+                    canEdit={can(permissions, 'admin')}
+                    onSaved={(newProject) => props.onProjectChange({ ...newProject, permissions })}
+                />
+            )}
 
             {tab === 'members' && canSeeMembers && (
                 <ProjectMembersPanel
@@ -176,6 +184,8 @@ function RebarSheetsView(props) {
                         key={sheet.id}
                         sheet={sheet}
                         permissions={permissions}
+                        project={project}
+                        onProjectChange={(newProject) => props.onProjectChange({ ...newProject, permissions })}
                         onUpdated={(updated) => setRebarSheets((prev) =>
                             prev.map((s) => (s.id === updated.id ? { ...s, ...updated } : s))
                         )}

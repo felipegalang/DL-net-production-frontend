@@ -15,7 +15,37 @@ export const RECEPTION_LABELS = {
 export const MOVEMENT_LABELS = {
     created: 'Creación',
     received: 'Recepción',
-    reverted: 'Devolución'
+    reverted: 'Devolución',
+    // Order to a steel mill
+    sent: 'Envío a siderúrgica',
+    accepted: 'Pedido aceptado',
+    rejected: 'Pedido rechazado',
+    in_production: 'En producción',
+    ready: 'Lista para despacho',
+    cancelled: 'Pedido cancelado',
+    order_updated: 'Pedido modificado'
+};
+
+// "2026-12-20" -> "20/12/2026"
+const formatDay = (day) => {
+    const [year, month, date] = day.split('-');
+    return `${Number(date)}/${Number(month)}/${year}`;
+};
+
+// Detail column of the movement history: line quantities (receptions) or the
+// data of an order change (details) and its note (reasons)
+export const formatMovementDetail = (movement) => {
+    const details = movement.details ?? {};
+    const parts = [formatItems(movement.items)];
+
+    if (details.steel_mill_name) parts.push(details.steel_mill_name);
+    if (details.requested_delivery_date) parts.push(`Fecha solicitada ${formatDay(details.requested_delivery_date)}`);
+    if (details.plant_name) parts.push(`Planta ${details.plant_name}`);
+    if (details.committed_delivery_date) parts.push(`Fecha comprometida ${formatDay(details.committed_delivery_date)}`);
+    if ('assigned_to' in details) parts.push(`Responsable: ${details.assigned_to_name ?? 'nadie'}`);
+    if (movement.note) parts.push(movement.type === 'rejected' || movement.type === 'cancelled' ? `Motivo: ${movement.note}` : movement.note);
+
+    return parts.filter(Boolean).join(' · ');
 };
 
 // "13/3/2023"
