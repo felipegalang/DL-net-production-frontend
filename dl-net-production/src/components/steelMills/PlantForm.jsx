@@ -11,7 +11,6 @@ const TEXT_FIELDS = [
 ]
 
 const NUMBER_FIELDS = [
-    { key: 'daily_capacity_kg', label: 'Capacidad diaria (kg)', step: 'any', min: 0 },
     { key: 'lead_time_days', label: 'Días de entrega', step: 1, min: 0 },
     { key: 'lat', label: 'Latitud', step: 'any' },
     { key: 'lng', label: 'Longitud', step: 'any' }
@@ -21,7 +20,6 @@ const toForm = (plant) => ({
     name: plant?.name ?? '',
     city_id: plant?.city_id ?? null,
     address: plant?.address ?? '',
-    daily_capacity_kg: plant?.daily_capacity_kg ?? '',
     lead_time_days: plant?.lead_time_days ?? '',
     lat: plant?.lat ?? '',
     lng: plant?.lng ?? '',

@@ -189,6 +189,12 @@
   gap: 8px;
 }
 
+.plant_stock h4 {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .stock_table {
   max-width: 420px;
   background-color: white;

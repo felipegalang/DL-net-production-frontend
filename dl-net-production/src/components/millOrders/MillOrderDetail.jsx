@@ -7,11 +7,17 @@ import { formatDate, formatTime } from '../rebarSheets/rebarSheetFormat';
 import { canHandleOrders, formatDay, formatKg, millStatusLabel, translateOrderError } from './millOrderFormat';
 import MillOrderActions from './MillOrderActions';
 import PlantComparison from './PlantComparison';
+import OrderMachinePlan from '../plantSchedule/OrderMachinePlan';
+
+
+// States in which the order is planned in the machines of its plant
+const PLANNABLE = ['accepted', 'in_production']
 
 
 // An order as the steel mill sees it: project and dates, actions by state,
 // weight by diameter against the stock of each plant, the reinforcement lines
-// (read only) and the movement history.
+// (read only) and the movement history. Accepted orders: state of the machines
+// of the plant and the reservation of their time per reinforcement.
 function MillOrderDetail(props) {
 
     //From props
@@ -96,6 +102,8 @@ function MillOrderDetail(props) {
 
     const label = millStatusLabel(order.mill_status)
     const lines = Array.isArray(order.reinforcements?.lines) ? order.reinforcements.lines : []
+    const canHandle = canHandleOrders(me, order.steel_mill_id)
+    const plannable = Boolean(order.plant_id) && PLANNABLE.includes(order.mill_status)
 
 
     return (
@@ -103,6 +111,13 @@ function MillOrderDetail(props) {
             {header}
 
             {error.isError && <p className="members_error" role="alert">{error.message}</p>}
+
+            {plannable && <OrderMachinePlan order={order} canReserve={canHandle} />}
+            {order.mill_status === 'sent' && canHandle && (
+                <p className="members_message">
+                    Al aceptar el pedido y asignarle una planta podrás ver aquí el estado de sus máquinas y reservar su tiempo de operación.
+                </p>
+            )}
 
             <div className="sheet_paper">
                 <div className={`sheet_order ${label.tone}`}>
@@ -129,7 +144,7 @@ function MillOrderDetail(props) {
                         <p className="order_reason">Motivo del rechazo: {order.rejection_reason}</p>
                     )}
 
-                    {canHandleOrders(me, order.steel_mill_id) && (
+                    {canHandle && (
                         <MillOrderActions
                             order={order}
                             me={me}

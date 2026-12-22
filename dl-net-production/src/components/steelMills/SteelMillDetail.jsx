@@ -5,6 +5,8 @@ import SteelMillForm from './SteelMillForm';
 import PlantForm from './PlantForm';
 import PlantStock from './PlantStock';
 import PlantCoverage from './PlantCoverage';
+import PlantMachines from './PlantMachines';
+import { machineHoursPerDay } from './machines';
 import '../projectMembers/projectMembers.css';
 import '../gestoresAdmin/gestoresAdmin.css';
 import './steelMills.css';
@@ -25,6 +27,7 @@ function SteelMillDetail(props) {
 
     const canEdit = canInMill(me, millId, 'edit')
     const canEditStock = canInMill(me, millId, 'stock')
+    const canEditMachines = canInMill(me, millId, 'machines')
 
     const [mill, setMill] = useState(null)
     const [plants, setPlants] = useState([])
@@ -216,7 +219,7 @@ function SteelMillDetail(props) {
                                 </h3>
                                 <p className="plant_meta">
                                     {[plant.city, plant.address].filter(Boolean).join(' · ') || 'Sin ubicación'}
-                                    {plant.daily_capacity_kg !== null && ` · Capacidad ${formatKg(plant.daily_capacity_kg)} kg/día`}
+                                    {plant.machines.some((m) => m.is_active) && ` · ${plant.machines.filter((m) => m.is_active).length} máquina(s) activa(s), ${formatKg(machineHoursPerDay(plant.machines))} h-máquina/día`}
                                     {plant.lead_time_days !== null && ` · Entrega en ${plant.lead_time_days} día(s)`}
                                 </p>
                             </div>
@@ -235,6 +238,12 @@ function SteelMillDetail(props) {
                             onSaved={(newPlant) => updatePlant(newPlant)}
                         />
                     )}
+
+                    <PlantMachines
+                        plant={plant}
+                        canEdit={canEditMachines}
+                        onSaved={(newPlant) => updatePlant(newPlant)}
+                    />
 
                     <PlantStock
                         plant={plant}

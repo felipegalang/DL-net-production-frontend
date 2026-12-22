@@ -1,0 +1,175 @@
+/* Machines of a plant (PlantMachines, MachineCard, MachineForm, PlantCapacity).
+   Base styles: steelMills.css (mill_form, plant_meta), projectMembers.css
+   (members_table), cities.css (plant_coverage_header) */
+
+.plant_machines,
+.plant_capacity,
+.machine_items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.plant_machines h4,
+.plant_capacity h4,
+.machine_items h4 {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.collapse_button {
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.plant_machines .hint,
+.machine_items .hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Machine card ---------- */
+
+.machine_card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid #4caf28;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.machine_card.inactive {
+  border-left-color: #888;
+  opacity: 0.7;
+}
+
+.machine_header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.machine_header h5 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 3px;
+  font-size: 13px;
+  color: white;
+}
+
+/* ---------- Tables ---------- */
+
+.machine_table {
+  max-width: 640px;
+  background-color: white;
+}
+
+.machine_table .figure_col {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.machine_table td.muted {
+  color: #888;
+  font-style: italic;
+}
+
+.machine_items_table {
+  max-width: 760px;
+}
+
+.machine_items_table select,
+.machine_items_table input {
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.machine_items_table input {
+  width: 90px;
+  text-align: right;
+}
+
+.machine_items .add_item {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border: 1px dashed #3b8fd6;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #3b8fd6;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.machine_items .add_item option {
+  color: #333;
+}
+
+.remove_item {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: #eee;
+  color: #c0392b;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.remove_item:hover {
+  background-color: #f6d5d1;
+}
+
+.mill_form_actions button.danger {
+  margin-left: auto;
+  background-color: #c0392b;
+  color: white;
+}
+
+/* ---------- Shift ---------- */
+
+.mill_form_grid .wide {
+  grid-column: 1 / -1;
+}
+
+.mill_form_grid p.hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.weekday_picker {
+  display: flex;
+  gap: 4px;
+}
+
+.weekday_picker button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid #3b8fd6;
+  border-radius: 50%;
+  background: none;
+  color: #3b8fd6;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.weekday_picker button.selected {
+  background-color: #3b8fd6;
+  color: white;
+}

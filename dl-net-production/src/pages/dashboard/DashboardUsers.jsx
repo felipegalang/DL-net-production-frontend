@@ -5,6 +5,7 @@ import SteelMillsPanel from '../../components/steelMills/SteelMillsPanel';
 import SteelMillDetail from '../../components/steelMills/SteelMillDetail';
 import MillOrdersPanel from '../../components/millOrders/MillOrdersPanel';
 import CitiesPanel from '../../components/cities/CitiesPanel';
+import ProductionPanel from '../../components/plantSchedule/ProductionPanel';
 import '../../components/millOrders/millOrders.css';
 import { millRoleLabel } from '../../components/steelMills/millRoles';
 import { apiFetch, CONNECTION_ERROR } from '../../api';
@@ -12,9 +13,9 @@ import { apiFetch, CONNECTION_ERROR } from '../../api';
 
 // Dashboard of a gestor. Reads the gestor from GET /users/me on every load,
 // so a change of mill or role applies without logging out. Tabs:
-//   super user              orders (all mills), steel mills, gestores, cities
-//   gestor of a mill        orders of its mill, its mill (plants and stock),
-//                           gestores of its mill (mill_admin only)
+//   super user              orders (all mills), production, steel mills, gestores, cities
+//   gestor of a mill        orders of its mill, production (machines and schedule),
+//                           its mill (plants and stock), gestores of its mill (mill_admin only)
 //   gestor without a mill   waits for a super user to assign one
 function DashboardUsers(props) {
 
@@ -22,7 +23,7 @@ function DashboardUsers(props) {
     const [mills, setMills] = useState([])      // super user only
 
     //To show Components
-    const [tab, setTab] = useState('orders')    // 'orders' | 'mills' | 'gestores'
+    const [tab, setTab] = useState('orders')    // 'orders' | 'production' | 'mills' | 'gestores' | 'cities'
     const [isLoading, setIsLoading] = useState(false)
 
     const [error, setError] = useState({
@@ -104,6 +105,7 @@ function DashboardUsers(props) {
     const hasMill = me !== null && (me.is_superuser || me.steel_mill_id !== null)
     const tabs = !hasMill ? [] : [
         { key: 'orders', label: 'Pedidos' },
+        { key: 'production', label: 'Producción' },
         { key: 'mills', label: me.is_superuser ? 'Siderúrgicas' : 'Siderúrgica' },
         ...(me.is_superuser || me.mill_role === 'mill_admin' ? [{ key: 'gestores', label: 'Gestores' }] : []),
         ...(me.is_superuser ? [{ key: 'cities', label: 'Ciudades' }] : [])
@@ -147,6 +149,7 @@ function DashboardUsers(props) {
                 )}
 
                 {hasMill && tab === 'orders' && <MillOrdersPanel me={me} mills={mills} />}
+                {hasMill && tab === 'production' && <ProductionPanel me={me} mills={mills} />}
 
                 {me && me.is_superuser && tab === 'mills' && (
                     <SteelMillsPanel

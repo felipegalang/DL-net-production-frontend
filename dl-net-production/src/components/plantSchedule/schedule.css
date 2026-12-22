@@ -1,0 +1,513 @@
+/* Production schedule of a plant (PlantSchedule, ScheduleTimeline,
+   ScheduleOrders, ScheduleTask). Base styles: steelMills.css, machines.css,
+   projectMembers.css (members_table), millOrders.css (order_badge) */
+
+.plant_schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plant_schedule h4 {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.plant_schedule .hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.schedule_subtitle {
+  margin-top: 6px !important;
+}
+
+/* ---------- Controls ---------- */
+
+.schedule_controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.schedule_controls label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.schedule_controls input {
+  padding: 3px 6px;
+  border: none;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.range_buttons {
+  display: flex;
+}
+
+.range_buttons button {
+  padding: 4px 10px;
+  border: 1px solid #3b8fd6;
+  background: none;
+  color: #3b8fd6;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.range_buttons button:first-child { border-radius: 4px 0 0 4px; }
+.range_buttons button:last-child { border-radius: 0 4px 4px 0; }
+.range_buttons button + button { border-left: none; }
+
+.range_buttons button.selected {
+  background-color: #3b8fd6;
+  color: white;
+}
+
+/* ---------- Timeline ---------- */
+
+.schedule_timeline {
+  --label: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.timeline_row {
+  display: flex;
+  min-width: calc(var(--label) + var(--days) * 56px);
+}
+
+.timeline_label {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  flex: 0 0 var(--label);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 8px;
+  background-color: #3a3a3a;
+  font-size: 11px;
+  color: white;
+}
+
+.timeline_label span {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.timeline_track {
+  position: relative;
+  flex: 1;
+  height: 34px;
+  border-radius: 3px;
+  background-color: #6b6b6b;
+  overflow: hidden;
+}
+
+.timeline_head .timeline_track {
+  height: 18px;
+  background: none;
+}
+
+.timeline_day {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.timeline_grid {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid rgba(0, 0, 0, 0.35);
+}
+
+.timeline_shift {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  background-color: #f1f1f1;
+}
+
+.timeline_block {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  z-index: 1;
+  overflow: hidden;
+  padding: 0 3px;
+  border-radius: 3px;
+  font-size: 9px;
+  line-height: 24px;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.timeline_block.reserved {
+  background-color: #3b8fd6;
+  color: white;
+}
+
+.timeline_block.suggestion {
+  border: 1px dashed #4caf28;
+  background-color: rgba(76, 175, 40, 0.18);
+  color: #2e6b18;
+}
+
+.timeline_block.late {
+  outline: 2px solid #c0392b;
+  outline-offset: -2px;
+}
+
+.timeline_now {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 2px;
+  background-color: #c0392b;
+}
+
+.timeline_legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 2px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.timeline_legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.timeline_legend i {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.legend_shift { background-color: #f1f1f1; }
+.legend_off { background-color: #6b6b6b; }
+.legend_reserved { background-color: #3b8fd6; }
+.legend_suggestion { border: 1px dashed #4caf28; background-color: rgba(76, 175, 40, 0.18); }
+.legend_late { outline: 2px solid #c0392b; outline-offset: -2px; background-color: #f1f1f1; }
+
+/* ---------- Orders ---------- */
+
+.schedule_orders {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.schedule_order {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.schedule_order.late {
+  border-left-color: #c0392b;
+}
+
+.schedule_order header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.schedule_order h5 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 3px;
+  font-size: 13px;
+  color: white;
+}
+
+.reserved_count {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.schedule_tasks {
+  background-color: white;
+}
+
+.schedule_tasks td {
+  vertical-align: top;
+}
+
+.schedule_tasks .figure_col {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 150px;
+  text-align: left;
+}
+
+.schedule_tasks .figure_col span {
+  display: flex;
+  flex-direction: column;
+}
+
+.schedule_tasks .figure_col small {
+  color: #777;
+}
+
+.task_plan {
+  text-align: left;
+}
+
+.task_reservation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.task_options {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task_options li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 3px;
+  background-color: #f4f8fc;
+}
+
+.task_options li.late {
+  background-color: #fbeeec;
+}
+
+.option_text {
+  line-height: 1.6;
+}
+
+.option_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.option_actions button {
+  padding: 4px 10px;
+  border: 1px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: white;
+  color: #3b8fd6;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.option_actions button.primary {
+  background-color: #4caf28;
+  border-color: #4caf28;
+  color: white;
+  font-weight: bold;
+}
+
+.option_actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.custom_start {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.custom_start input {
+  padding: 3px 6px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.schedule_tasks .muted {
+  color: #777;
+}
+
+.late_text {
+  color: #c0392b;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+.badge.ok { background-color: #dff1d8; color: #2e6b18; }
+.badge.late { background-color: #f6d5d1; color: #a5281b; }
+.badge.recommended { margin-left: 6px; background-color: #e0edf9; color: #2a6aa3; }
+
+.danger_link {
+  color: #c0392b !important;
+}
+
+.schedule_tasks .members_error {
+  margin: 6px 0 0;
+}
+
+/* ---------- Production tab ---------- */
+
+.production_pickers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.production_pickers select {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.plant_schedule .schedule_title {
+  font-size: 13px;
+  color: white;
+}
+
+.schedule_availability {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.availability_table {
+  max-width: 760px;
+  background-color: white;
+}
+
+.availability_table .figure_col {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: left;
+}
+
+.occupation_bar {
+  display: inline-flex;
+  width: 120px;
+  height: 10px;
+  margin-right: 6px;
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: #e4e4e4;
+  vertical-align: middle;
+}
+
+.occupation_bar .reserved { background-color: #3b8fd6; }
+.occupation_bar .suggestion { background-color: #8fd27a; }
+
+/* ---------- Plan of one order (OrderMachinePlan, in the order detail) ---------- */
+
+.order_machine_plan {
+  padding: 14px 16px;
+  border-left: 3px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.order_machine_plan select {
+  padding: 3px 6px;
+  border: none;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.order_plan_summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.order_plan_summary.late strong {
+  color: #ff8a7a;
+}
+
+.order_plan_buttons {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.order_plan_buttons button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3b8fd6;
+  color: white;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.order_plan_buttons button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.inline_check {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Blocks of the order shown vs. the other orders of the plant */
+.timeline_block.other {
+  opacity: 0.35;
+}
+
+.timeline_block.mine {
+  box-shadow: 0 0 0 2px #ffd54a inset;
+  font-weight: bold;
+}
+
+.legend_mine { background-color: #3b8fd6; box-shadow: 0 0 0 2px #ffd54a inset; }

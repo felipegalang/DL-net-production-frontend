@@ -85,6 +85,8 @@ function PlantStock(props) {
 
     return (
         <div className="plant_stock">
+            <h4>Disponibilidad de acero por diámetro</h4>
+
             {rows.length === 0 ? (
                 <p className="members_message">Esta planta aún no tiene disponibilidad registrada.</p>
             ) : (
