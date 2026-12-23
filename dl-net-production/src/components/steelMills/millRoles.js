@@ -8,6 +8,7 @@ export const MILL_ROLES = [
     { key: 'mill_admin', label: 'Administrador', description: 'Datos de la siderúrgica, plantas, máquinas, disponibilidad, pedidos y gestores' },
     { key: 'production', label: 'Producción', description: 'Actualiza la disponibilidad y las máquinas, y gestiona los pedidos' },
     { key: 'dispatcher', label: 'Despachos', description: 'Actualiza la disponibilidad y consulta los pedidos' },
+    { key: 'operator', label: 'Operario', description: 'Calcula y registra los cortes de las barras en las máquinas' },
     { key: 'viewer', label: 'Consulta', description: 'Solo consulta' }
 ]
 
@@ -19,7 +20,7 @@ export const DIAMETERS = rebarLibrary.bars.map((bar) => ({ code: bar.code, inch:
 
 // Mirrors the backend (auth.js -> canInMill): here it only decides what is enabled.
 //   'view' any gestor of the mill, 'stock' admin/production/dispatcher, 'edit' admin,
-//   'machines' admin/production
+//   'machines' admin/production, 'cutting' admin/production/operator
 //   (orders: millOrderFormat.js -> canHandleOrders)
 export const canInMill = (me, millId, level) => {
     if (!me) return false
@@ -28,6 +29,7 @@ export const canInMill = (me, millId, level) => {
     if (level === 'edit') return me.mill_role === 'mill_admin'
     if (level === 'stock') return ['mill_admin', 'production', 'dispatcher'].includes(me.mill_role)
     if (level === 'machines') return ['mill_admin', 'production'].includes(me.mill_role)
+    if (level === 'cutting') return ['mill_admin', 'production', 'operator'].includes(me.mill_role)
     return true
 }
 

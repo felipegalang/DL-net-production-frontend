@@ -1,0 +1,752 @@
+/* Cuts of the bars (tab Máquinas). Base styles: projectMembers.css
+   (members_panel, members_table), steelMills.css (secondary_button,
+   link_button), schedule.css (range_buttons, badge, inline_check),
+   millOrders.css (order_badge) */
+
+.machines_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.machines_panel select {
+  padding: 4px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.muted_text {
+  color: #8a8a8a;
+}
+
+.cut_primary {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #3b8fd6;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cut_primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---------- Machine picker ---------- */
+
+.machine_picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.machine_picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 140px;
+  padding: 8px 12px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.machine_picker button small {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 10px;
+}
+
+.machine_picker button.selected {
+  border-color: #3b8fd6;
+  background-color: rgba(59, 143, 214, 0.25);
+}
+
+.machine_picker button.all_machines {
+  border-style: dashed;
+  border-color: rgba(59, 143, 214, 0.6);
+}
+
+.machine_picker button.all_machines.selected {
+  border-style: solid;
+  border-color: #3b8fd6;
+}
+
+.cut_views {
+  align-self: flex-start;
+}
+
+/* ---------- Planner ---------- */
+
+.cut_planner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cut_section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cut_section .hint {
+  margin: 0;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cut_section_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cut_section_header h4 {
+  margin: 0;
+  font-size: 13px;
+  color: white;
+}
+
+.kerf_input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.kerf_input input {
+  width: 50px;
+  padding: 3px 6px;
+  border: none;
+  border-radius: 3px;
+  font-size: 12px;
+  text-align: right;
+}
+
+.cut_add_diameter {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cut_add_diameter .cut_primary {
+  margin-left: auto;
+  padding: 8px 20px;
+  font-size: 13px;
+}
+
+/* Source (order) */
+
+.cut_source {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cut_source_bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cut_source_bar .muted_text {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.cut_source_panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border-left: 3px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cut_source_controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cut_source_controls select {
+  max-width: 520px;
+}
+
+.cut_lines {
+  background-color: white;
+}
+
+.cut_lines .figure_col {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* One diameter */
+
+.cut_group {
+  overflow: hidden;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+}
+
+.cut_group > header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  background-color: #2f3b47;
+  color: white;
+}
+
+.cut_group > header h5 {
+  margin: 0;
+  font-size: 13px;
+}
+
+.cut_group_totals {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cut_group_totals.short {
+  color: #ffb3a7;
+  font-weight: bold;
+}
+
+.cut_group > header .danger_link {
+  margin-left: auto;
+}
+
+.cut_group_body {
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) minmax(360px, 2.4fr);
+  gap: 16px;
+  padding: 10px 12px 12px;
+}
+
+@media (max-width: 900px) {
+  .cut_group_body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cut_group h6 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: #5a6b7b;
+}
+
+.cut_table input {
+  width: 100%;
+  min-width: 60px;
+  padding: 3px 5px;
+  border: 1px solid #cfd6dd;
+  border-radius: 3px;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.cut_group .link_button {
+  margin-top: 4px;
+  font-size: 11px;
+}
+
+/* Save */
+
+.cut_save {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.cut_save label {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.cut_save input {
+  width: 260px;
+  padding: 5px 8px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.cut_print.stale {
+  opacity: 0.45;
+}
+
+/* ---------- Result ---------- */
+
+.cut_result {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cut_result .hint {
+  margin: 0;
+}
+
+.cut_summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cut_summary > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 120px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+}
+
+.cut_summary strong {
+  font-size: 18px;
+  color: #1f5f99;
+}
+
+.cut_summary span {
+  font-size: 10px;
+  color: #666;
+}
+
+.cut_result_group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+}
+
+.cut_result_group > header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  color: #555;
+}
+
+.cut_result_group > header h5 {
+  margin: 0;
+  font-size: 14px;
+  color: #1d2a36;
+}
+
+.cut_bars_used {
+  max-width: 420px;
+}
+
+.cut_patterns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cut_pattern {
+  font-size: 12px;
+}
+
+.cut_pattern_head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cut_times {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1f5f99;
+}
+
+.cut_bar {
+  display: flex;
+  height: 26px;
+  overflow: hidden;
+  border: 1px solid #555;
+  border-radius: 3px;
+  background-color: #f1f1f1;
+}
+
+.cut_piece {
+  overflow: hidden;
+  border-right: 2px solid white;
+  color: white;
+  font-size: 10px;
+  line-height: 26px;
+  text-align: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.cut_remnant {
+  overflow: hidden;
+  background: repeating-linear-gradient(45deg, #ddd, #ddd 4px, #f4f4f4 4px, #f4f4f4 8px);
+  color: #666;
+  font-size: 10px;
+  line-height: 26px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.cut_pattern_list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 11px;
+}
+
+.cut_pattern_list i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border-radius: 2px;
+  vertical-align: middle;
+}
+
+.cut_problem {
+  padding: 6px 10px;
+  border-radius: 4px;
+  background-color: #fbe3df;
+  color: #8e2316;
+  font-size: 12px;
+}
+
+/* ---------- Plan of several machines ---------- */
+
+.cut_planner > .cut_intro {
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Figure form of the rebar sheet editor inside the planner */
+.rebarsheet_editor.cut_figure_form {
+  margin: 0;
+  padding: 10px;
+  border-left: 3px solid #3b8fd6;
+  border-radius: 4px;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.rebarsheet_editor.cut_figure_form .palette {
+  max-height: 420px;
+}
+
+.cut_sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cut_machine_chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cut_machine_chip {
+  padding: 3px 10px;
+  border-radius: 12px;
+  background-color: rgba(59, 143, 214, 0.25);
+  color: white;
+  font-size: 11px;
+}
+
+.cut_machine_chip.none {
+  background-color: rgba(224, 138, 30, 0.35);
+}
+
+.cut_sheet_lines select {
+  max-width: 190px;
+  border: 1px solid #cfd6dd;
+}
+
+.cut_lines .cut_definition {
+  max-width: 260px;
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+
+.cut_lines tr.cut_line_off td {
+  color: #999;
+}
+
+.cut_qty {
+  width: 70px;
+  padding: 3px 5px;
+  border: 1px solid #cfd6dd;
+  border-radius: 3px;
+  font-size: 12px;
+}
+
+.cut_machine_cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.cut_machine_cell .link_button {
+  font-size: 10px;
+}
+
+.cut_warn {
+  color: #b5651d;
+  font-size: 10px;
+}
+
+.cut_stock_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.cut_group_body.single {
+  grid-template-columns: 1fr;
+}
+
+.cut_machines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+}
+
+.cut_machines .hint {
+  color: #666;
+}
+
+.cut_savings {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background-color: #dff1d8;
+  color: #2e6b18;
+  font-size: 12px;
+}
+
+.cut_transfers summary {
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  color: #1f5f99;
+}
+
+.cut_machine_filter {
+  align-self: flex-start;
+}
+
+.cut_machine_sheet {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+  font-size: 12px;
+}
+
+.cut_machine_sheet h5 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.cut_receives p {
+  margin: 0 0 4px;
+}
+
+.cut_receives ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.cut_owner {
+  padding: 1px 8px;
+  border-radius: 10px;
+  background-color: #e0edf9;
+  color: #2a6aa3;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.cut_handover {
+  margin-left: 8px;
+  color: #b5651d;
+  font-weight: bold;
+}
+
+.cut_plan_sheet summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+  color: white;
+}
+
+/* ---------- Saved plans ---------- */
+
+.cut_plan_list,
+.cut_plan_view {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.cut_plan_list > .range_buttons,
+.cut_plan_view > .link_button {
+  align-self: flex-start;
+}
+
+.cut_plan_actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.cut_plan_actions .muted_text {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cut_plan_buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.cut_plan_header {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background-color: white;
+  color: #333;
+}
+
+.cut_plan_header h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.cut_plan_header dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin: 0;
+  font-size: 12px;
+}
+
+.cut_plan_header dt {
+  font-size: 10px;
+  color: #3b8fd6;
+}
+
+.cut_plan_header dd {
+  margin: 0;
+}
+
+/* ---------- Printing: only the cutting sheet ---------- */
+
+.print_only {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .cut_print,
+  .cut_print * {
+    visibility: visible;
+  }
+
+  .cut_print {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    color: black;
+  }
+
+  .print_only {
+    display: block;
+  }
+
+  .cut_pattern_head .print_only {
+    display: inline;
+    margin-left: auto;
+  }
+
+  .cut_summary > div,
+  .cut_result_group,
+  .cut_plan_header {
+    border: 1px solid #999;
+  }
+
+  .cut_pattern {
+    break-inside: avoid;
+  }
+
+  .cut_machine_filter {
+    display: none;
+  }
+
+  .cut_machines,
+  .cut_machine_sheet {
+    border: 1px solid #999;
+  }
+
+  .cut_piece,
+  .cut_remnant,
+  .cut_pattern_list i {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
