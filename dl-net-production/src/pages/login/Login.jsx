@@ -15,7 +15,8 @@ const LOGIN_ERRORS = {
     'User not registered': 'Este correo no está habilitado como gestor. Pide a un super usuario que lo habilite.',
     'Account not activated': 'Tu correo está habilitado, pero aún no has creado tu cuenta. Regístrate en "Registrarme" (pestaña Gestores) o entra con Google.',
     'Account disabled': 'Esta cuenta de gestor está deshabilitada. Contacta a un super usuario.',
-    'Invalid Google token': 'Google no pudo validar tu cuenta. Intenta de nuevo.'
+    'Invalid Google token': 'Google no pudo validar tu cuenta. Intenta de nuevo.',
+    'Too many attempts': 'Demasiados intentos fallidos. Espera 15 minutos e intenta de nuevo.'
 }
 
 

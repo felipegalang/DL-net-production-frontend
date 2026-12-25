@@ -14,7 +14,8 @@ const REGISTER_ERRORS = {
     // Gestores: only emails enabled by a super user
     'Email not enabled': 'Este correo no está habilitado como gestor. Pide a un super usuario que lo habilite antes de registrarte.',
     'Account disabled': 'Esta cuenta de gestor está deshabilitada. Contacta a un super usuario.',
-    'Name, email and password are required': 'Completa el nombre, el email y la contraseña.'
+    'Name, email and password are required': 'Completa el nombre, el email y la contraseña.',
+    'Too many attempts': 'Demasiados intentos. Espera 15 minutos e intenta de nuevo.'
 }
 
 
