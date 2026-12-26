@@ -6,7 +6,8 @@ export const PERMISSIONS = [
     { key: 'request_sheets', label: 'Pedir cartillas', description: 'Crear cartillas y confirmar recibos' },
     { key: 'manage_permissions', label: 'Modificar permisos', description: 'Cambiar los permisos de otros miembros' },
     { key: 'manage_users', label: 'Administrar usuarios', description: 'Agregar y quitar miembros del proyecto' },
-    { key: 'revert_movements', label: 'Devolver movimientos', description: 'Devolver recepciones registradas' }
+    { key: 'revert_movements', label: 'Devolver movimientos', description: 'Devolver recepciones registradas y corregir instalaciones del almacén' },
+    { key: 'manage_warehouse', label: 'Gestionar almacén', description: 'Crear elementos, asignarles refuerzos recibidos e instalarlos' }
 ];
 
 // "admin" includes every permission

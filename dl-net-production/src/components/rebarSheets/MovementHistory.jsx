@@ -77,7 +77,10 @@ function MovementHistory(props) {
                 setError({ isError: true, message: 'El servidor tuvo un problema: no fue posible devolver la recepción. Intenta de nuevo.' })
             } else {
                 const response = await request.json()
-                if (request.status === 409) {
+                if (request.status === 409 && response.code === 'assigned_to_elements') {
+                    // Its pieces are assigned to elements in the warehouse
+                    setError({ isError: true, message: 'No se puede devolver: parte de estas piezas ya están asignadas a elementos en el Almacén. Devuélvelas al almacén primero.' })
+                } else if (request.status === 409) {
                     setError({ isError: true, message: 'La cartilla cambió o esta recepción ya fue devuelta. Se recargaron los datos.' })
                     props.onReload()
                     fetchToGetMovements()
@@ -149,7 +152,7 @@ function MovementHistory(props) {
                                         {returned && <span className="tag">Devuelta</span>}
                                     </td>
                                     <td>{movement.performed_by_email ?? '-'}</td>
-                                    <td>{formatMovementDetail(movement) || '-'}</td>
+                                    <td>{formatMovementDetail(movement, sheet.reinforcements?.lines ?? []) || '-'}</td>
                                     {canRevert && (
                                         <td className="history_actions">
                                             {revertible && (confirmId === movement.id ? (

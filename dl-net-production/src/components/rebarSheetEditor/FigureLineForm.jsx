@@ -11,6 +11,17 @@ const DIAMETER_HELP = 'Número de la barra en octavos de pulgada (#3 = 3/8"). De
 const NOTES_HELP = 'Texto libre que se guarda con la línea. Ej. "Para columnas C1 a C4".';
 
 
+// Form values of a saved line: its params as typed (null -> empty)
+const valuesOfLine = (figure, line) => Object.fromEntries(
+    figure.params.map((param) => {
+        const value = line.params?.[param.key]
+        if (param.type === 'checkbox') return [param.key, Boolean(value)]
+        if (param.type === 'select') return [param.key, value ?? param.options[0]?.value ?? '']
+        return [param.key, value === null || value === undefined ? '' : String(value)]
+    })
+)
+
+
 // Palette of figures and the form of one line of a rebar sheet: pick a
 // figure, fill its dimensions (DL-NET definition line conventions) and add
 // it. Used by the rebar sheet editor and by the cut plans (tab Máquinas).
@@ -20,17 +31,22 @@ function FigureLineForm(props) {
     //From props
     const submitText = props.submitText ?? 'Agregar línea'
     const figureCodes = props.figureCodes  // optional: only these figures
+    const initialLine = props.initialLine  // optional: saved line loaded to edit it (mount with a new key to load another)
     // props.onAdd(line)                    receives the line built by buildLine
+    // props.onCancel()                     optional: shows "Cancelar" (e.g. to stop editing a line)
     // props.children                       shown under the form (e.g. the lines)
 
     const figures = figureCodes ? FIGURES.filter((fig) => figureCodes.includes(fig.code)) : FIGURES
+    const initialFigure = FIGURES_BY_CODE[initialLine?.figure] ?? figures[0]
 
     // Line being edited
-    const [figureCode, setFigureCode] = useState(figures[0].code)
-    const [quantity, setQuantity] = useState('1')
-    const [diameter, setDiameter] = useState(DEFAULT_BAR)
-    const [values, setValues] = useState(() => initialValues(figures[0]))
-    const [notes, setNotes] = useState('')
+    const [figureCode, setFigureCode] = useState(initialFigure.code)
+    const [quantity, setQuantity] = useState(initialLine ? String(initialLine.quantity) : '1')
+    const [diameter, setDiameter] = useState(initialLine?.diameter ?? DEFAULT_BAR)
+    const [values, setValues] = useState(() =>
+        initialLine ? valuesOfLine(initialFigure, initialLine) : initialValues(initialFigure)
+    )
+    const [notes, setNotes] = useState(initialLine?.notes ?? '')
 
     //To show Components
     const [showErrors, setShowErrors] = useState(false)   // line validation errors
@@ -150,6 +166,9 @@ function FigureLineForm(props) {
                             </span>
                         )}
 
+                        {props.onCancel && (
+                            <button type="button" className="cancel_line" onClick={() => props.onCancel()}>Cancelar</button>
+                        )}
                         <button type="submit" className="add">{submitText}</button>
                     </div>
 

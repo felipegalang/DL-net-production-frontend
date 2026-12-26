@@ -321,6 +321,95 @@
   background-color: #fdecea;
 }
 
+/* ---------- Editing a rebar sheet ---------- */
+
+.rebarsheet_editor .editor_title {
+  margin: -8px 0 0;
+  font-size: 16px;
+  color: white;
+  text-align: center;
+}
+
+.rebarsheet_editor .cancel_line {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #e0e0e0;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rebarsheet_editor .cancel_line:hover {
+  background-color: #cfcfcf;
+}
+
+.rebarsheet_editor .lines td.line_actions {
+  white-space: nowrap;
+}
+
+.rebarsheet_editor .lines .edit_line {
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  color: #2c5f86;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rebarsheet_editor .lines .edit_line:hover {
+  background-color: #e3eef7;
+}
+
+.rebarsheet_editor .lines .edit_line:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.rebarsheet_editor .lines .locked {
+  font-size: 12px;
+  cursor: help;
+}
+
+.rebarsheet_editor .lines tbody tr.editing {
+  background-color: #fff4d6;
+  outline: 2px solid #f0b429;
+  outline-offset: -2px;
+}
+
+.rebarsheet_editor .lines tbody tr.new_line td:first-child {
+  box-shadow: inset 3px 0 0 #4caf28;
+}
+
+.rebarsheet_editor .restore_lines {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid #2c5f86;
+  border-radius: 4px;
+  background-color: white;
+  color: #2c5f86;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rebarsheet_editor .lines_locked {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rebarsheet_editor .locked_note {
+  margin: 0;
+  padding: 8px 12px;
+  border-left: 4px solid #f0b429;
+  background-color: #fff8e1;
+  font-size: 12px;
+  color: #5d4300;
+}
+
 /* ---------- Actions ---------- */
 
 .rebarsheet_editor .save_error {
